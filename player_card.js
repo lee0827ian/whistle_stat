@@ -100,7 +100,7 @@
       : ORDER.map(k => `<div><b>${c.stats[k]}</b>${k}</div>`).join('');
     return `<div class="pc-card pc-${t}"><div class="pc-in">${frontIn(c, top, stats)}</div></div>`;
   }
-  const topRow = (c, top) => `<div class="pc-top">${top}<div class="pc-club"><img src="whistle_logo.svg" alt=""><span>${c.num == null ? '' : esc(c.num)}</span></div></div>`;
+  const topRow = (c, top) => `<div class="pc-top">${top}<div class="pc-club"><img src="whistle_logo.png" alt=""><span>${c.num == null ? '' : esc(c.num)}</span></div></div>`;
   function frontIn(c, top, stats) {
     return `${topRow(c, top)}
         <div class="pc-photo${c.photo ? ' pc-cut' : ''}">${c.photo ? `<img src="${esc(c.photo)}" alt="" onerror="this.parentNode.classList.remove('pc-cut');this.outerHTML=window.WhistleCard.SIL">` : SIL}</div>
@@ -136,14 +136,14 @@
   const TIER_COLORS = {
     gold: ['#F7E3A1', '#D9A93F', '#8A6114', '#3A2806'], silver: ['#F2F4F7', '#B9C0CB', '#6C7480', '#1E2530'],
     bronze: ['#F0C9A3', '#B9773F', '#6A3A14', '#2B1607'], plain: ['#E9ECF2', '#A9B3C4', '#5D6880', '#1B2333'],
-    special: ['#2A5FD6', '#113C98', '#071A45', '#FFFFFF']
+    special: ['#2E8A57', '#17533A', '#0A2A1C', '#FFFFFF']
   };
   const loadImg = src => new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 
   async function renderCard(c, face) {
     const W = 600, H = 864, t = tier(c), [c1, c2, c3, ink] = TIER_COLORS[t];
     try { await Promise.all(['700 100px Oswald', '900 40px Pretendard', '500 20px Pretendard'].map(f => document.fonts.load(f))); } catch (e) {}
-    const [logo, photo] = await Promise.all([loadImg('whistle_logo.svg'), c.photo ? loadImg(c.photo) : null]);
+    const [logo, photo] = await Promise.all([loadImg('whistle_logo.png'), c.photo ? loadImg(c.photo) : null]);
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const x = cv.getContext('2d');
     // 카드 모양(위아래 뾰족한 방패)
@@ -182,7 +182,7 @@
     if (c.ovr == null) { x.font = '700 92px Oswald, sans-serif'; x.fillText(String(c.ap), L, H * .06 + 92); x.font = '700 26px Oswald, sans-serif'; x.fillText('경기', L + 2, H * .06 + 128); }
     else { x.font = '700 124px Oswald, sans-serif'; x.fillText(String(c.ovr), L - 4, H * .06 + 112); x.font = '700 30px Oswald, sans-serif'; x.fillText('O V R', L, H * .06 + 150); }
     const ls = W * .12;
-    if (logo) { x.save(); x.translate(R, H * .07); x.scale(-1, 1); x.drawImage(logo, 0, 0, ls, ls); x.restore(); }
+    if (logo) x.drawImage(logo, R - ls, H * .07, ls, ls); // 새 엠블럼은 글자가 있어 좌우 반전 안 함(12-07)
     x.textAlign = 'right'; x.font = '700 58px Oswald, sans-serif'; if (c.num != null) x.fillText(String(c.num), R, H * .07 + ls + 58);
     if (back) {
       x.textAlign = 'center'; x.font = '900 52px Pretendard, sans-serif'; x.fillText(c.name, W / 2, H * .30);

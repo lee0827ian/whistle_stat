@@ -493,11 +493,11 @@ class WhistleApp {
     const chip = (p, k) => {
       const c = k ? pal[k] : ['#F3F1EA', '#6B675C'];
       const onClick = e => window.WhistleCard && window.WhistleCard.open(p.name, e.currentTarget, this, MVP_HIDDEN_SEASONS);
-      return p === me ? { name: p.name, bg: '#113C98', fg: '#FFFFFF', weight: 800, bd: '#113C98', onClick } : { name: p.name, bg: c[0], fg: c[1], weight: 600, bd: 'transparent', onClick };
+      return p === me ? { name: p.name, bg: '#17533A', fg: '#FFFFFF', weight: 800, bd: '#17533A', onClick } : { name: p.name, bg: c[0], fg: c[1], weight: 600, bd: 'transparent', onClick };
     };
     const group = (k, l, color) => { const list = by(k); return { label: l, color, n: list.length, names: list.map(p => chip(p, k)), empty: !list.length }; };
     const groups = [group('attend', '참석', '#15803D')];
-    if (guests) groups.push({ label: '용병', color: '#113C98', n: guests, empty: false, names: bringers.map(p => ({ name: p.name + ' +' + guestsOf(p), bg: '#EEF2FB', fg: '#113C98', weight: 600, bd: 'transparent' })) });
+    if (guests) groups.push({ label: '용병', color: '#17533A', n: guests, empty: false, names: bringers.map(p => ({ name: p.name + ' +' + guestsOf(p), bg: '#EAF4EE', fg: '#17533A', weight: 600, bd: 'transparent' })) });
     groups.push(group('absent', '불참', '#C0392B'), group(null, '미응답', '#6B675C'));
 
     const short = MIN_PLAYERS - cnt.head;
@@ -548,7 +548,7 @@ class WhistleApp {
       bar: { attend: pct(cnt.attend), guests: pct(guests), absent: pct(cnt.absent), minPos: 'calc(' + Math.min(100, MIN_PLAYERS / whole * 100).toFixed(1) + '% - 1px)' },
       pickerOpen: st.pickerOpen,
       pickList: all.map(p => ({
-        name: labelOf(p), key: keyOf(p), core: shown.has(p) ? '1' : '', disp: shown.has(p) ? 'flex' : 'none', bg: p === me ? '#113C98' : '#FFFFFF', fg: p === me ? '#FFFFFF' : '#1A1A1A', bd: p === me ? '#113C98' : '#E7E4DB',
+        name: labelOf(p), key: keyOf(p), core: shown.has(p) ? '1' : '', disp: shown.has(p) ? 'flex' : 'none', bg: p === me ? '#17533A' : '#FFFFFF', fg: p === me ? '#FFFFFF' : '#1A1A1A', bd: p === me ? '#17533A' : '#E7E4DB',
         onClick: () => { try { localStorage.setItem('whistle_me', p.id); } catch (e) {} this._rsvpErr = false; this.setState({ me: p.id, pickerOpen: false }); this.applyPendingRsvp(); }
       })),
       openPicker: () => this.setState({ pickerOpen: true }),
@@ -622,7 +622,7 @@ class WhistleApp {
     const resPal = { win: ['#E4F5EA', '#15803D'], draw: ['#FAF3DC', '#A5841B'], loss: ['#FBE9E9', '#C0392B'] };
     const resLabel = { win: '승', draw: '무', loss: '패' };
     const rateColor = v => v >= 60 ? '#15803D' : v >= 40 ? '#A5841B' : '#C0392B';
-    const chip = (on, label, onClick) => ({ label, onClick, bg: on ? '#113C98' : '#FFFFFF', color: on ? '#FFFFFF' : '#8A8577', bd: on ? '#113C98' : '#E7E4DB' });
+    const chip = (on, label, onClick) => ({ label, onClick, bg: on ? '#17533A' : '#FFFFFF', color: on ? '#FFFFFF' : '#8A8577', bd: on ? '#17533A' : '#E7E4DB' });
     const deco = m => ({ ...m, resLabel: resLabel[m.result], resBg: resPal[m.result][0], resColor: resPal[m.result][1], flag: MATCH_FLAGS[m.date] ? '(' + MATCH_FLAGS[m.date].split(' — ')[0] + ')' : '', flagTip: MATCH_FLAGS[m.date] || '' });
 
     const wins = d.matches.filter(m => m.result === 'win').length;
@@ -664,11 +664,11 @@ class WhistleApp {
     const playerList = pl.map((p, i) => {
       const hide = mvpTop.has(p.name), hideRank = hide && st.playerFilter === 'mvp';
       const rate = Math.round(p.ap / (d.total || 1) * 100);
-      const rk = hideRank ? ['#FAF3DC', '#A5841B'] : i === 0 ? ['#F0D281', '#113C98'] : i === 1 ? ['#D9D9D9', '#374151'] : i === 2 ? ['#CD9B6A', '#5B3A1E'] : ['#F3F1EA', '#8A8577'];
+      const rk = hideRank ? ['#FAF3DC', '#A5841B'] : i === 0 ? ['#F2C94C', '#17533A'] : i === 1 ? ['#D9D9D9', '#374151'] : i === 2 ? ['#CD9B6A', '#5B3A1E'] : ['#F3F1EA', '#8A8577'];
       const rc = rate >= 70 ? ['#E4F5EA', '#15803D'] : rate >= 40 ? ['#FAF3DC', '#A5841B'] : ['#FBE9E9', '#C0392B'];
       const chips = [
         { key: 'attendance', label: '출전 ' + p.ap, bg: '#F3F1EA', color: '#8A8577', weight: 500 },
-        { key: 'goals', label: '골 ' + p.goals, bg: '#EEF2FB', color: '#113C98', weight: 700 },
+        { key: 'goals', label: '골 ' + p.goals, bg: '#EAF4EE', color: '#17533A', weight: 700 },
         { key: 'mvp', label: 'MVP ' + (hide ? 0 : p.mvp) + '회', bg: '#FAF3DC', color: '#A5841B', weight: 500, blur: hide ? MVP_BLUR : '' }
       ];
       const ai = chips.findIndex(c => c.key === st.playerFilter);
@@ -676,7 +676,7 @@ class WhistleApp {
         const [act] = chips.splice(ai, 1);
         chips.unshift({ ...act, bg: '#FEE2E2', color: '#DC2626', weight: 700 });
       }
-      const badge = st.playerFilter === 'goals' ? { badgeLabel: p.goals + '골', badgeBg: '#EEF2FB', badgeColor: '#113C98' }
+      const badge = st.playerFilter === 'goals' ? { badgeLabel: p.goals + '골', badgeBg: '#EAF4EE', badgeColor: '#17533A' }
         : st.playerFilter === 'mvp' ? { badgeLabel: 'MVP ' + (hide ? 0 : p.mvp) + '회', badgeBg: '#FAF3DC', badgeColor: '#A5841B', badgeBlur: hide ? MVP_BLUR : '' }
         : { badgeLabel: '참석률 ' + rate + '%', badgeBg: rc[0], badgeColor: rc[1] };
       const onCard = e => window.WhistleCard && window.WhistleCard.open(p.name, e && e.currentTarget, this, MVP_HIDDEN_SEASONS);
@@ -687,10 +687,10 @@ class WhistleApp {
     const tops = k => [...d.players].sort((a, b) => b[k] - a[k])[0];
     const tg = tops('goals'), ta = tops('ap'), tm = tops('mvp');
     const seasonCards = [
-      { title: '경기 수', value: d.matches.length, sub: `${wins}승 ${draws}무 ${losses}패`, accent: '#113C98' },
-      { title: '승률', value: (wins / (d.matches.length || 1) * 100).toFixed(1) + '%', sub: st.season + ' 시즌', accent: '#113C98' },
-      { title: '득점', value: gf, sub: `경기당 ${(gf / (d.matches.length || 1)).toFixed(1)}골`, accent: '#113C98' },
-      { title: '실점', value: ga, sub: `경기당 ${(ga / (d.matches.length || 1)).toFixed(1)}골`, accent: '#113C98' }
+      { title: '경기 수', value: d.matches.length, sub: `${wins}승 ${draws}무 ${losses}패`, accent: '#17533A' },
+      { title: '승률', value: (wins / (d.matches.length || 1) * 100).toFixed(1) + '%', sub: st.season + ' 시즌', accent: '#17533A' },
+      { title: '득점', value: gf, sub: `경기당 ${(gf / (d.matches.length || 1)).toFixed(1)}골`, accent: '#17533A' },
+      { title: '실점', value: ga, sub: `경기당 ${(ga / (d.matches.length || 1)).toFixed(1)}골`, accent: '#17533A' }
     ];
     const maskBest = list => list.map(b => b.title === '최다 MVP' && mvpHidden ? { ...b, name: '수상자', sub: '0회', blur: MVP_BLUR, note: '시상식에서 공개' } : b);
     const seasonBest = [
@@ -726,7 +726,7 @@ class WhistleApp {
     const trendBars = [...A.perSeason].sort((a, b) => a.season.localeCompare(b.season)).map(s => ({
       label: "'" + s.season.slice(2),
       h: Math.max(4, Math.round(Number(s.winRate) / 100 * 74)) + 'px',
-      bg: Number(s.winRate) === bestRate ? '#C9A227' : '#113C98'
+      bg: Number(s.winRate) === bestRate ? '#C9A227' : '#17533A'
     }));
     const seasonRows = [...A.perSeason];
     if (st.teamSort === 'winrate') seasonRows.sort((a, b) => b.winRate - a.winRate);
@@ -741,7 +741,7 @@ class WhistleApp {
     else regional.sort((a, b) => b.winRate - a.winRate);
 
     // 지역 그룹: 서울(구) / 경기(시·군) / 인천 / 기타 — 표·히트맵 공용
-    const GROUP_THEME = { '서울': ['#113C98', '#EEF2FB'], '경기': ['#0F766E', '#E6F4F1'], '인천': ['#7C3AED', '#F1EBFB'], '기타': ['#8A8577', '#F3F1EA'] };
+    const GROUP_THEME = { '서울': ['#17533A', '#EAF4EE'], '경기': ['#0F766E', '#E6F4F1'], '인천': ['#7C3AED', '#F1EBFB'], '기타': ['#8A8577', '#F3F1EA'] };
     const SEOUL_GU = new Set(['강남구','강동구','강북구','강서구','관악구','광진구','구로구','금천구','노원구','도봉구','동대문구','동작구','마포구','서대문구','서초구','성동구','성북구','송파구','양천구','영등포구','용산구','은평구','종로구','중구','중랑구']);
     const groupOf = r => SEOUL_GU.has(r.region) ? '서울' : r.region.startsWith('인천') ? '인천' : /(시|군)$/.test(r.region) ? '경기' : '기타';
     const regionalGroups = ['서울', '경기', '인천', '기타'].map(name => {
@@ -764,12 +764,12 @@ class WhistleApp {
         const selected = gu === selGu;
         return {
           path: geo.d, cx: geo.cx, cy: geo.cy, cy2: geo.cy + 10,
-          fill: r ? r.bg : '#EFEDE6', stroke: selected ? '#113C98' : '#FFFFFF', strokeWidth: selected ? 2.4 : 1.2,
+          fill: r ? r.bg : '#EFEDE6', stroke: selected ? '#17533A' : '#FFFFFF', strokeWidth: selected ? 2.4 : 1.2,
           labelColor: r ? r.fg : '#B0AB9D', label: short, sub: r ? r.winRate + '%' : '-',
           tip: r ? `${gu} · ${r.matches}경기 ${r.wins}승 ${r.draws}무 ${r.losses}패 · 승률 ${r.winRate}%` : `${gu} · 경기 없음`,
           onPick: r ? () => this.setState({ seoulGu: gu }) : () => {}
         };
-      }).sort((a, b) => (a.stroke === '#113C98') - (b.stroke === '#113C98')) : [];
+      }).sort((a, b) => (a.stroke === '#17533A') - (b.stroke === '#17533A')) : [];
       const selR = selGu ? byRegion[selGu] : null;
       const sel = selR ? { gu: selGu, winRate: selR.winRate, matches: selR.matches, record: `${selR.wins}승 ${selR.draws}무 ${selR.losses}패`, bg: selR.bg, fg: selR.fg,
                            rank: [...heat].sort((a, b) => b.winRate - a.winRate).findIndex(r => r.region === selGu) + 1, total: heat.length }
@@ -788,8 +788,8 @@ class WhistleApp {
       const label = koreanTabs ? kr : en;
       const onClick = () => { this.setState({ tab: key, openMatch: null }); window.scrollTo({ top: 0 }); };
       return pos === 'top'
-        ? { label, onClick, color: on ? '#113C98' : '#CBD8F5', bg: on ? '#F6F5F1' : 'rgba(255,255,255,.06)' }
-        : { label, onClick, color: on ? '#113C98' : '#8A8577', bd: on ? '#113C98' : 'transparent' };
+        ? { label, onClick, color: on ? '#17533A' : '#C6E0CF', bg: on ? '#F6F5F1' : 'rgba(255,255,255,.06)' }
+        : { label, onClick, color: on ? '#17533A' : '#8A8577', bd: on ? '#17533A' : 'transparent' };
     });
 
     const allOn = st.tab === 'records';
@@ -816,7 +816,7 @@ class WhistleApp {
       season: st.season,
       onSeason: e => this.setState({ season: e.target.value, tab: st.tab === 'records' ? 'home' : st.tab, openMatch: null }),
       allBtnLabel: allOn ? '시즌 보기' : '역대 기록',
-      allBtnBg: allOn ? '#F0D281' : 'transparent', allBtnColor: allOn ? '#113C98' : '#CBD8F5', allBtnBd: allOn ? '#F0D281' : '#4C6CC0',
+      allBtnBg: allOn ? '#F2C94C' : 'transparent', allBtnColor: allOn ? '#17533A' : '#C6E0CF', allBtnBd: allOn ? '#F2C94C' : '#4F8F68',
       onAllTime: () => { this.setState({ tab: allOn ? 'home' : 'records' }); window.scrollTo({ top: 0 }); },
       tabsTop: mkTabs('top'), tabsBottom: mkTabs('bottom'),
       vHome: st.tab === 'home', vSeasons: st.tab === 'seasons', vMatches: st.tab === 'matches', vPlayers: st.tab === 'players', vRecords: st.tab === 'records',
@@ -860,8 +860,8 @@ class WhistleApp {
       ],
       allPlayers: [...A.players].sort((a, b) => b.goals - a.goals).map((p, i) => ({
         ...p, debut: p.debut || '-', rank: i + 1,
-        rankBg: i === 0 ? '#F0D281' : i === 1 ? '#D9D9D9' : i === 2 ? '#CD9B6A' : '#F3F1EA',
-        rankColor: i === 0 ? '#113C98' : i === 1 ? '#374151' : i === 2 ? '#5B3A1E' : '#8A8577'
+        rankBg: i === 0 ? '#F2C94C' : i === 1 ? '#D9D9D9' : i === 2 ? '#CD9B6A' : '#F3F1EA',
+        rankColor: i === 0 ? '#17533A' : i === 1 ? '#374151' : i === 2 ? '#5B3A1E' : '#8A8577'
       })),
       regionalChips: [['matches', '경기수 순'], ['winrate', '승률 순'], ['wins', '승수 순'], ['name', '지역명 순']].map(([k, l]) => chip(st.regionalSort === k, l, () => this.setState({ regionalSort: k }))),
       regionalGroups: regionalGroups
@@ -963,7 +963,7 @@ Object.assign(WhistleApp.prototype, {
       if (this._mapKey === key) return;
       this._mapKey = key;
       this._marker.setPosition(pos);
-      this._info.setContent(`<div style="padding:4px 8px; font-size:12px; font-weight:700; color:#113C98; white-space:nowrap;">${escapeHtml(name)}</div>`);
+      this._info.setContent(`<div style="padding:4px 8px; font-size:12px; font-weight:700; color:#17533A; white-space:nowrap;">${escapeHtml(name)}</div>`);
       this._info.open(this._map, this._marker);
     });
   },

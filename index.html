@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WHISTLE FC STAT</title>
-  <link rel="icon" type="image/svg+xml" href="./whistle_logo.svg">
+  <link rel="icon" type="image/png" href="./whistle_logo.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
@@ -18,18 +18,18 @@
 <template id="dc-template">
 <div style="min-height:100vh; background:#F6F5F1; padding-bottom:110px;">
 
-  <div data-screen-label="헤더" style="position:sticky; top:0; z-index:100; background:#113C98; box-shadow:0 2px 12px rgba(17,30,60,.18);">
+  <div data-screen-label="헤더" style="position:sticky; top:0; z-index:100; background:#17533A; border-bottom:4px solid #D8392B; border-image:linear-gradient(90deg,#D8392B 0 50%,#2E9A5E 50% 100%) 1; box-shadow:0 2px 12px rgba(12,48,30,.18);">
     <div style="max-width:960px; margin:0 auto; padding:{{ ui.headPad }};">
       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
         <div class="brand" onClick="{{ onLogo }}" style="flex:1; min-width:0; display:flex; align-items:center; gap:10px; padding:6px 10px 6px 0; margin:-6px 0; cursor:pointer;">
-          <img src="whistle_logo.svg" alt="WHISTLE" style="width:{{ ui.logo }}; height:{{ ui.logo }}; border-radius:10px; border:2px solid #F0D281; display:block;">
+          <img src="whistle_logo.png" alt="WHISTLE" style="width:{{ ui.logo }}; height:{{ ui.logo }}; object-fit:contain; display:block;">
           <div style="min-width:0;">
             <div style="font-family:'Oswald','Pretendard'; font-size:{{ ui.title }}; font-weight:700; color:#FFFFFF; letter-spacing:2px;">WHISTLE FC</div>
-            <div style="font-size:12px; color:#9FB4E4; letter-spacing:.5px;">휘슬의 축구 발자취</div>
+            <div style="font-size:12px; color:#A9CDB6; letter-spacing:.5px;">휘슬의 축구 발자취</div>
           </div>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
-          <select value="{{ season }}" onChange="{{ onSeason }}" style="background:#F0D281; color:#113C98; font-size:13px; font-weight:800; padding:7px 12px; border-radius:18px; border:none; cursor:pointer; font-family:'Pretendard'; outline:none;">
+          <select value="{{ season }}" onChange="{{ onSeason }}" style="background:#F2C94C; color:#17533A; font-size:13px; font-weight:800; padding:7px 12px; border-radius:18px; border:none; cursor:pointer; font-family:'Pretendard'; outline:none;">
             <option value="2026">2026 시즌</option><option value="2025">2025 시즌</option><option value="2024">2024 시즌</option><option value="2023">2023 시즌</option><option value="2022">2022 시즌</option><option value="2021">2021 시즌</option><option value="2020">2020 시즌</option><option value="2019">2019 시즌</option><option value="2018">2018 시즌</option><option value="2017">2017 시즌</option><option value="2016">2016 시즌</option><option value="2015">2015 시즌</option><option value="2014">2014 시즌</option><option value="2013">2013 시즌</option><option value="2012">2012 시즌</option><option value="2011">2011 시즌</option><option value="2010">2010 시즌</option><option value="2009">2009 시즌</option><option value="2008">2008 시즌</option><option value="2007">2007 시즌</option><option value="2006">2006 시즌</option><option value="2005">2005 시즌</option><option value="2004">2004 시즌</option><option value="2003">2003 시즌</option><option value="2002">2002 시즌</option><option value="2001">2001 시즌</option><option value="2000">2000 시즌</option>
           </select>
           <div onClick="{{ onAllTime }}" style="border:1.5px solid {{ allBtnBd }}; background:{{ allBtnBg }}; color:{{ allBtnColor }}; font-size:12.5px; font-weight:700; padding:6px 14px; border-radius:18px; cursor:pointer;">{{ allBtnLabel }}</div>
@@ -46,7 +46,7 @@
   <div style="max-width:960px; margin:0 auto; padding:{{ ui.mainPad }};">
 
     <sc-if value="{{ hasStatus }}" hint-placeholder-val="{{ false }}">
-      <div style="background:#EEF2FB; color:#113C98; font-size:12.5px; font-weight:600; text-align:center; padding:8px; border-radius:10px; margin-bottom:14px;">{{ statusMsg }}</div>
+      <div style="background:#EAF4EE; color:#17533A; font-size:12.5px; font-weight:600; text-align:center; padding:8px; border-radius:10px; margin-bottom:14px;">{{ statusMsg }}</div>
     </sc-if>
 
     <sc-if value="{{ vNorwich }}" hint-placeholder-val="{{ false }}">
@@ -92,7 +92,7 @@
           <div onClick="{{ closeFlash }}" style="background:#1A1A1A; color:#FFFFFF; border-radius:12px; padding:12px 16px; font-size:13.5px; font-weight:700; margin-bottom:12px; cursor:pointer;">{{ flash }}</div>
         </sc-if>
 
-        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #113C98;">다가오는 경기</div>
+        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #17533A;">다가오는 경기</div>
 
         <sc-if value="{{ noNext }}" hint-placeholder-val="{{ false }}">
           <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-radius:14px; padding:22px 18px; text-align:center;">
@@ -102,44 +102,44 @@
         </sc-if>
 
         <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
-          <div style="background:#113C98; border-radius:14px; overflow:hidden; box-shadow:0 3px 12px rgba(17,30,60,.18);">
+          <div style="background:#17533A; border-radius:14px; overflow:hidden; box-shadow:0 3px 12px rgba(12,48,30,.18);">
             <div style="padding:{{ ui.heroPad }}; display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px;">
               <div style="display:flex; flex-direction:column; align-items:flex-start; gap:8px;">
-                <div style="background:#F0D281; color:#113C98; font-family:'Oswald','Pretendard'; font-size:13px; font-weight:700; letter-spacing:1px; padding:3px 10px; border-radius:8px;">{{ next.dday }}</div>
-                <div style="font-family:'Oswald','Pretendard'; font-size:44px; font-weight:700; color:#F0D281; line-height:1;">{{ next.dateShort }}</div>
-                <div style="font-size:13px; color:#9FB4E4;">{{ next.when }}</div>
+                <div style="background:#F2C94C; color:#17533A; font-family:'Oswald','Pretendard'; font-size:13px; font-weight:700; letter-spacing:1px; padding:3px 10px; border-radius:8px;">{{ next.dday }}</div>
+                <div style="font-family:'Oswald','Pretendard'; font-size:44px; font-weight:700; color:#F2C94C; line-height:1;">{{ next.dateShort }}</div>
+                <div style="font-size:13px; color:#A9CDB6;">{{ next.when }}</div>
               </div>
               <div style="flex:1; min-width:150px;">
-                <div style="font-size:12px; font-weight:800; color:#F0D281; letter-spacing:1.5px;">WHISTLE LEAGUE</div>
+                <div style="font-size:12px; font-weight:800; color:#F2C94C; letter-spacing:1.5px;">WHISTLE LEAGUE</div>
                 <div style="font-size:22px; font-weight:800; color:#FFFFFF; margin-top:4px;">vs {{ next.opponent }}</div>
-                <div style="font-size:12.5px; color:#CBD8F5; margin-top:8px;">{{ next.venue }}</div>
+                <div style="font-size:12.5px; color:#C6E0CF; margin-top:8px;">{{ next.venue }}</div>
                 <sc-if value="{{ next.hasMap }}" hint-placeholder-val="{{ true }}">
-                  <div style="font-size:12.5px; color:#9FB4E4; margin-top:2px;">{{ next.addressDot }}<sc-if value="{{ next.mapLink }}" hint-placeholder-val="{{ true }}"><a href="{{ next.mapUrl }}" target="_blank" rel="noopener" style="color:#F0D281; font-weight:700;">지도 보기</a></sc-if><sc-if value="{{ next.mapToggle }}" hint-placeholder-val="{{ false }}"><span onClick="{{ next.toggleMap }}" style="display:inline-block; padding:6px 0; color:#F0D281; font-weight:700; cursor:pointer;">{{ next.mapToggleLabel }}</span></sc-if></div>
+                  <div style="font-size:12.5px; color:#A9CDB6; margin-top:2px;">{{ next.addressDot }}<sc-if value="{{ next.mapLink }}" hint-placeholder-val="{{ true }}"><a href="{{ next.mapUrl }}" target="_blank" rel="noopener" style="color:#F2C94C; font-weight:700;">지도 보기</a></sc-if><sc-if value="{{ next.mapToggle }}" hint-placeholder-val="{{ false }}"><span onClick="{{ next.toggleMap }}" style="display:inline-block; padding:6px 0; color:#F2C94C; font-weight:700; cursor:pointer;">{{ next.mapToggleLabel }}</span></sc-if></div>
                 </sc-if>
                 <sc-if value="{{ next.note }}" hint-placeholder-val="{{ false }}">
-                  <div style="font-size:12.5px; color:#9FB4E4; margin-top:6px;">{{ next.note }}</div>
+                  <div style="font-size:12.5px; color:#A9CDB6; margin-top:6px;">{{ next.note }}</div>
                 </sc-if>
               </div>
               <sc-if value="{{ next.showMap }}" hint-placeholder-val="{{ true }}">
                 <div id="venueMap" class="venue-map" data-address="{{ next.address }}" data-name="{{ next.name }}"></div>
               </sc-if>
               <sc-if value="{{ next.mapOpenLink }}" hint-placeholder-val="{{ false }}">
-                <a href="{{ next.mapUrl }}" target="_blank" rel="noopener" style="flex-basis:100%; text-align:right; margin-top:-4px; font-size:12.5px; font-weight:700; color:#F0D281;">카카오맵에서 열기</a>
+                <a href="{{ next.mapUrl }}" target="_blank" rel="noopener" style="flex-basis:100%; text-align:right; margin-top:-4px; font-size:12.5px; font-weight:700; color:#F2C94C;">카카오맵에서 열기</a>
               </sc-if>
               <sc-if value="{{ next.navOn }}" hint-placeholder-val="{{ false }}">
                 <div style="flex-basis:100%; display:flex; align-items:center; gap:6px;">
-                  <span style="font-size:12.5px; font-weight:800; color:#9FB4E4; white-space:nowrap; margin-right:2px;">내비 연결</span>
+                  <span style="font-size:12.5px; font-weight:800; color:#A9CDB6; white-space:nowrap; margin-right:2px;">내비 연결</span>
                   <sc-for list="{{ next.navApps }}" as="a" hint-placeholder-count="3">
-                    <a href="{{ a.href }}" onClick="{{ a.onClick }}" style="flex:1; min-width:0; min-height:42px; display:flex; align-items:center; justify-content:center; border-radius:10px; border:1.5px solid #4C6CC0; background:rgba(255,255,255,.06); color:#F0D281; font-size:13px; font-weight:800; white-space:nowrap;">{{ a.label }}</a>
+                    <a href="{{ a.href }}" onClick="{{ a.onClick }}" style="flex:1; min-width:0; min-height:42px; display:flex; align-items:center; justify-content:center; border-radius:10px; border:1.5px solid #4F8F68; background:rgba(255,255,255,.06); color:#F2C94C; font-size:13px; font-weight:800; white-space:nowrap;">{{ a.label }}</a>
                   </sc-for>
                 </div>
               </sc-if>
               <sc-if value="{{ rsvpOn }}" hint-placeholder-val="{{ true }}">
-                <div style="flex-basis:100%; text-align:right; margin-top:-6px;"><span onClick="{{ shareKakao }}" style="display:inline-block; padding:6px 0; font-size:12.5px; font-weight:700; color:#9FB4E4; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">참석여부 카톡방에 공유</span></div>
+                <div style="flex-basis:100%; text-align:right; margin-top:-6px;"><span onClick="{{ shareKakao }}" style="display:inline-block; padding:6px 0; font-size:12.5px; font-weight:700; color:#A9CDB6; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">참석여부 카톡방에 공유</span></div>
               </sc-if>
               <sc-if value="{{ followOn }}" hint-placeholder-val="{{ true }}">
-                <div style="flex-basis:100%; border-top:1px solid rgba(255,255,255,.14); padding-top:10px; margin-top:-2px; font-size:12.5px; color:#CBD8F5; line-height:1.5;">
-                  <span style="display:inline-block; font-size:11px; font-weight:800; color:#113C98; background:#9FB4E4; padding:1px 7px; border-radius:6px; margin-right:6px;">다음경기</span><b style="color:#FFFFFF;">{{ follow.date }} ({{ follow.when }})</b> · vs {{ follow.opponent }} · {{ follow.venue }}
+                <div style="flex-basis:100%; border-top:1px solid rgba(255,255,255,.14); padding-top:10px; margin-top:-2px; font-size:12.5px; color:#C6E0CF; line-height:1.5;">
+                  <span style="display:inline-block; font-size:11px; font-weight:800; color:#17533A; background:#A9CDB6; padding:1px 7px; border-radius:6px; margin-right:6px;">다음경기</span><b style="color:#FFFFFF;">{{ follow.date }} ({{ follow.when }})</b> · vs {{ follow.opponent }} · {{ follow.venue }}
                 </div>
               </sc-if>
             </div>
@@ -151,7 +151,7 @@
                       <div style="font-size:15px; font-weight:800;">내 참석 여부</div>
                       <div style="font-size:12.5px; color:#6B675C; margin-top:3px;">처음 한 번만 명단에서 내 이름을 골라주세요. 이 기기에 저장돼요.</div>
                     </div>
-                    <div onClick="{{ openPicker }}" style="min-height:48px; padding:0 22px; display:flex; align-items:center; justify-content:center; border-radius:12px; cursor:pointer; font-size:14.5px; font-weight:800; background:#113C98; color:#FFFFFF;">내 이름 선택하기</div>
+                    <div onClick="{{ openPicker }}" style="min-height:48px; padding:0 22px; display:flex; align-items:center; justify-content:center; border-radius:12px; cursor:pointer; font-size:14.5px; font-weight:800; background:#17533A; color:#FFFFFF;">내 이름 선택하기</div>
                   </div>
                 </sc-if>
                 <sc-if value="{{ voteFolded }}" hint-placeholder-val="{{ false }}">
@@ -165,17 +165,17 @@
                         <div style="font-size:12.5px; color:#6B675C; margin-top:2px;">용병 +{{ myGuests }}</div>
                       </sc-if>
                     </div>
-                    <div onClick="{{ openVote }}" style="min-height:44px; padding:0 16px; display:flex; align-items:center; border-radius:12px; border:1.5px solid #E7E4DB; font-size:13.5px; font-weight:800; color:#113C98; cursor:pointer;">변경</div>
+                    <div onClick="{{ openVote }}" style="min-height:44px; padding:0 16px; display:flex; align-items:center; border-radius:12px; border:1.5px solid #E7E4DB; font-size:13.5px; font-weight:800; color:#17533A; cursor:pointer;">변경</div>
                   </div>
                 </sc-if>
                 <sc-if value="{{ voteExpanded }}" hint-placeholder-val="{{ true }}">
                   <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-                    <span style="font-size:15px; font-weight:800;">{{ myName }}님 참석 여부 <span onClick="{{ openPicker }}" style="font-size:12.5px; font-weight:700; color:#113C98; margin-left:6px; cursor:pointer;">본인 변경</span></span>
+                    <span style="font-size:15px; font-weight:800;">{{ myName }}님 참석 여부 <span onClick="{{ openPicker }}" style="font-size:12.5px; font-weight:700; color:#17533A; margin-left:6px; cursor:pointer;">본인 변경</span></span>
                     <sc-if value="{{ voteNoFold }}" hint-placeholder-val="{{ true }}">
                       <span style="font-size:12.5px; color:#6B675C;">경기 당일까지 변경 가능</span>
                     </sc-if>
                     <sc-if value="{{ voteCanFold }}" hint-placeholder-val="{{ false }}">
-                      <span onClick="{{ closeVote }}" style="font-size:12.5px; font-weight:700; color:#113C98; padding:4px 0; cursor:pointer;">{{ voteFoldLabel }}</span>
+                      <span onClick="{{ closeVote }}" style="font-size:12.5px; font-weight:700; color:#17533A; padding:4px 0; cursor:pointer;">{{ voteFoldLabel }}</span>
                     </sc-if>
                   </div>
                   <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px;">
@@ -193,9 +193,9 @@
                         <div style="font-size:12.5px; color:#6B675C; margin-top:3px;">내가 데려오는 용병 인원이에요. 참석 인원에 합산돼요.</div>
                       </div>
                       <div style="display:flex; align-items:center; gap:10px;">
-                        <div onClick="{{ guestMinus }}" style="width:44px; height:44px; border-radius:12px; border:1.5px solid #E7E4DB; background:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:#113C98; cursor:pointer;">&minus;</div>
-                        <div style="min-width:30px; text-align:center; font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#113C98;">{{ myGuests }}</div>
-                        <div onClick="{{ guestPlus }}" style="width:44px; height:44px; border-radius:12px; border:1.5px solid #113C98; background:#113C98; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:#FFFFFF; cursor:pointer;">+</div>
+                        <div onClick="{{ guestMinus }}" style="width:44px; height:44px; border-radius:12px; border:1.5px solid #E7E4DB; background:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:#17533A; cursor:pointer;">&minus;</div>
+                        <div style="min-width:30px; text-align:center; font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#17533A;">{{ myGuests }}</div>
+                        <div onClick="{{ guestPlus }}" style="width:44px; height:44px; border-radius:12px; border:1.5px solid #17533A; background:#17533A; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:#FFFFFF; cursor:pointer;">+</div>
                       </div>
                     </div>
                   </sc-if>
@@ -217,8 +217,8 @@
 
             <div style="display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-top:14px;">
               <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
-                <span style="font-family:'Oswald','Pretendard'; font-size:44px; font-weight:700; color:#113C98; line-height:1;">{{ cnt.head }}</span>
-                <span style="font-size:14px; font-weight:800; color:#113C98;">명 참석</span>
+                <span style="font-family:'Oswald','Pretendard'; font-size:44px; font-weight:700; color:#17533A; line-height:1;">{{ cnt.head }}</span>
+                <span style="font-size:14px; font-weight:800; color:#17533A;">명 참석</span>
                 <span style="font-size:13px; color:#8A8577;">{{ cnt.sub }}</span>
               </div>
               <div style="margin-left:auto; font-size:13px; font-weight:800; padding:5px 11px; border-radius:10px; background:{{ quorum.bg }}; color:{{ quorum.fg }};">{{ quorum.label }}</div>
@@ -230,7 +230,7 @@
                 <div style="width:{{ bar.guests }}; background:#3A66C9; transition:width .4s;"></div>
                 <div style="width:{{ bar.absent }}; background:#C0392B; transition:width .4s;"></div>
               </div>
-              <div style="position:absolute; top:-4px; bottom:-4px; left:{{ bar.minPos }}; width:2px; background:#113C98; border-radius:1px;"></div>
+              <div style="position:absolute; top:-4px; bottom:-4px; left:{{ bar.minPos }}; width:2px; background:#17533A; border-radius:1px;"></div>
             </div>
             <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:9px; font-size:13px; color:#6B675C;">
               <div style="display:flex; gap:14px; flex-wrap:wrap;">
@@ -241,11 +241,11 @@
                 <span style="display:flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; border-radius:3px; background:#C0392B; display:inline-block;"></span>불참 {{ cnt.absent }}</span>
                 <span style="display:flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; border-radius:3px; background:#F3F1EA; border:1px solid #E7E4DB; display:inline-block;"></span>미응답 {{ cnt.none }}</span>
               </div>
-              <span style="color:#113C98; font-weight:700;">| 최소 {{ minPlayers }}명</span>
+              <span style="color:#17533A; font-weight:700;">| 최소 {{ minPlayers }}명</span>
             </div>
 
             <sc-if value="{{ listToggle }}" hint-placeholder-val="{{ false }}">
-              <div onClick="{{ toggleList }}" style="margin-top:14px; min-height:44px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:#F6F5F1; font-size:13.5px; font-weight:800; color:#113C98; cursor:pointer;">{{ listToggleLabel }}</div>
+              <div onClick="{{ toggleList }}" style="margin-top:14px; min-height:44px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:#F6F5F1; font-size:13.5px; font-weight:800; color:#17533A; cursor:pointer;">{{ listToggleLabel }}</div>
             </sc-if>
             <sc-if value="{{ showGroups }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid #F0EEE7;">
@@ -277,12 +277,12 @@
               <sc-if value="{{ l.filled }}" hint-placeholder-val="{{ true }}">
               <div style="display:grid; grid-template-columns:52px 1fr auto; align-items:center; gap:12px; background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-radius:12px; padding:12px 16px;">
                 <div style="text-align:center;">
-                  <div style="font-family:'Oswald','Pretendard'; font-size:19px; font-weight:700; color:#113C98; line-height:1.1;">{{ l.date }}</div>
+                  <div style="font-family:'Oswald','Pretendard'; font-size:19px; font-weight:700; color:#17533A; line-height:1.1;">{{ l.date }}</div>
                   <div style="font-size:11.5px; color:#8A8577; margin-top:2px;">{{ l.when }}</div>
                 </div>
                 <div style="min-width:0;">
                   <div style="font-size:14.5px; font-weight:700;">vs {{ l.opponent }}</div>
-                  <div style="font-size:12px; color:#8A8577; margin-top:2px;">{{ l.venue }}<sc-if value="{{ l.hasMap }}" hint-placeholder-val="{{ true }}"> · <a href="{{ l.mapUrl }}" target="_blank" rel="noopener" style="color:#113C98; font-weight:700;">지도</a></sc-if></div>
+                  <div style="font-size:12px; color:#8A8577; margin-top:2px;">{{ l.venue }}<sc-if value="{{ l.hasMap }}" hint-placeholder-val="{{ true }}"> · <a href="{{ l.mapUrl }}" target="_blank" rel="noopener" style="color:#17533A; font-weight:700;">지도</a></sc-if></div>
                 </div>
                 <div style="font-family:'Oswald','Pretendard'; font-size:12.5px; font-weight:700; color:#6B675C; background:#F3F1EA; padding:3px 8px; border-radius:8px;">{{ l.dday }}</div>
               </div>
@@ -291,20 +291,20 @@
           </div>
         </sc-if>
 
-        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:26px 0 12px; padding-bottom:8px; border-bottom:2px solid #113C98;">시즌 기록</div>
+        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:26px 0 12px; padding-bottom:8px; border-bottom:2px solid #17533A;">시즌 기록</div>
 
-        <div class="hero" style="background:#113C98; border-radius:14px; padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:16px 20px;">
-          <div style="font-family:'Oswald','Pretendard'; font-size:44px; font-weight:700; color:#F0D281; line-height:1;">{{ season }}</div>
+        <div class="hero" style="background:#17533A; border-radius:14px; padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:16px 20px;">
+          <div style="font-family:'Oswald','Pretendard'; font-size:44px; font-weight:700; color:#F2C94C; line-height:1;">{{ season }}</div>
           <div style="flex:1; min-width:180px;">
             <div style="font-size:15px; font-weight:800; color:#FFFFFF;">{{ stRecord }}</div>
-            <div style="font-size:13px; color:#9FB4E4; margin-top:3px;">승률 {{ stRate }}% · 득점 {{ stGoals }} · 실점 {{ stGa }}</div>
-            <div style="font-size:13px; color:#F0D281; margin-top:3px; font-weight:700;">시즌 MVP <span style="{{ mvpBlur }}">{{ mvpName }} · {{ mvpSub }}</span></div>
+            <div style="font-size:13px; color:#A9CDB6; margin-top:3px;">승률 {{ stRate }}% · 득점 {{ stGoals }} · 실점 {{ stGa }}</div>
+            <div style="font-size:13px; color:#F2C94C; margin-top:3px; font-weight:700;">시즌 MVP <span style="{{ mvpBlur }}">{{ mvpName }} · {{ mvpSub }}</span></div>
           </div>
           <div style="display:flex; gap:5px; align-items:center;">
             <sc-for list="{{ formList }}" as="f" hint-placeholder-count="5">
               <div style="width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; background:{{ f.bg }}; color:{{ f.fg }};">{{ f.label }}</div>
             </sc-for>
-            <div style="font-size:12px; color:#9FB4E4; margin-left:5px;">최근 5경기</div>
+            <div style="font-size:12px; color:#A9CDB6; margin-left:5px;">최근 5경기</div>
           </div>
         </div>
 
@@ -312,7 +312,7 @@
           <sc-for list="{{ seasonCards }}" as="c" hint-placeholder-count="4">
             <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-top:3px solid {{ c.accent }}; border-radius:14px; padding:14px 12px; text-align:center;">
               <div style="font-size:12px; font-weight:700; color:#6B675C;">{{ c.title }}</div>
-              <div style="font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#113C98; margin:6px 0 3px;">{{ c.value }}</div>
+              <div style="font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#17533A; margin:6px 0 3px;">{{ c.value }}</div>
               <div style="font-size:12px; color:#8A8577;">{{ c.sub }}</div>
             </div>
           </sc-for>
@@ -321,7 +321,7 @@
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-top:10px;">
           <sc-for list="{{ homeBest }}" as="b" hint-placeholder-count="3">
             <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-radius:14px; padding:14px 16px; display:flex; align-items:center; gap:12px;">
-              <div style="width:36px; height:36px; border-radius:50%; background:#FAF3DC; border:1.5px solid #F0D281; display:flex; align-items:center; justify-content:center; font-family:'Oswald','Pretendard'; font-size:15px; font-weight:700; color:#A5841B;">{{ b.icon }}</div>
+              <div style="width:36px; height:36px; border-radius:50%; background:#FAF3DC; border:1.5px solid #F2C94C; display:flex; align-items:center; justify-content:center; font-family:'Oswald','Pretendard'; font-size:15px; font-weight:700; color:#A5841B;">{{ b.icon }}</div>
               <div>
                 <div style="font-size:12px; font-weight:700; color:#6B675C;">{{ b.title }}</div>
                 <div style="font-size:15px; font-weight:800; margin-top:2px;"><span style="{{ b.blur }}">{{ b.name }} <span style="font-size:13px; font-weight:700; color:#A5841B;">{{ b.sub }}</span></span><sc-if value="{{ b.note }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px; font-weight:700; color:#6B675C; margin-left:8px;">{{ b.note }}</span></sc-if></div>
@@ -332,7 +332,7 @@
 
         <div style="display:flex; justify-content:space-between; align-items:baseline; margin:22px 0 10px;">
           <span style="font-size:15px; font-weight:800;">최근 경기</span>
-          <span onClick="{{ goMatches }}" style="font-size:12.5px; font-weight:700; color:#113C98; cursor:pointer;">전체 경기 보기</span>
+          <span onClick="{{ goMatches }}" style="font-size:12.5px; font-weight:700; color:#17533A; cursor:pointer;">전체 경기 보기</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <sc-for list="{{ recentMatches }}" as="m" hint-placeholder-count="3">
@@ -341,7 +341,7 @@
                 <div style="font-size:14.5px; font-weight:700;">vs {{ m.opponent }}<span title="{{ m.flagTip }}" style="color:#C0392B; font-weight:800;">{{ m.flag }}</span></div>
                 <div style="font-size:12px; color:#8A8577; margin-top:2px;">{{ m.date }} · WHISTLE LEAGUE</div>
               </div>
-              <div style="font-family:'Oswald','Pretendard'; font-size:20px; font-weight:700; color:#113C98;">{{ m.score }}</div>
+              <div style="font-family:'Oswald','Pretendard'; font-size:20px; font-weight:700; color:#17533A;">{{ m.score }}</div>
               <div style="width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; background:{{ m.resBg }}; color:{{ m.resColor }};">{{ m.resLabel }}</div>
             </div>
           </sc-for>
@@ -351,17 +351,17 @@
 
     <sc-if value="{{ vSeasons }}" hint-placeholder-val="{{ false }}">
       <div data-screen-label="Seasons">
-        <div class="hero" style="background:#113C98; border-radius:12px; padding:20px 24px; display:flex; align-items:center; gap:20px; margin-bottom:14px;">
-          <div style="font-family:'Oswald','Pretendard'; font-size:44px; font-weight:700; color:#F0D281; line-height:1;">{{ season }}</div>
+        <div class="hero" style="background:#17533A; border-radius:12px; padding:20px 24px; display:flex; align-items:center; gap:20px; margin-bottom:14px;">
+          <div style="font-family:'Oswald','Pretendard'; font-size:44px; font-weight:700; color:#F2C94C; line-height:1;">{{ season }}</div>
           <div style="flex:1;">
             <div style="font-size:15px; font-weight:800; color:#FFFFFF;">{{ stRecord }}</div>
-            <div style="font-size:12px; color:#9FB4E4; margin-top:3px;">승률 {{ stRate }}% · 득점 {{ stGoals }} · 실점 {{ stGa }}</div>
+            <div style="font-size:12px; color:#A9CDB6; margin-top:3px;">승률 {{ stRate }}% · 득점 {{ stGoals }} · 실점 {{ stGa }}</div>
           </div>
           <div style="display:flex; gap:5px; align-items:center;">
             <sc-for list="{{ formList }}" as="f" hint-placeholder-count="5">
               <div style="width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; background:{{ f.bg }}; color:{{ f.fg }};">{{ f.label }}</div>
             </sc-for>
-            <div style="font-size:10.5px; color:#9FB4E4; margin-left:5px;">최근 5경기</div>
+            <div style="font-size:10.5px; color:#A9CDB6; margin-left:5px;">최근 5경기</div>
           </div>
         </div>
 
@@ -369,7 +369,7 @@
           <sc-for list="{{ seasonCards }}" as="c" hint-placeholder-count="4">
             <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-top:3px solid {{ c.accent }}; border-radius:14px; padding:14px 12px; text-align:center;">
               <div style="font-size:11px; font-weight:700; color:#8A8577;">{{ c.title }}</div>
-              <div style="font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#113C98; margin:6px 0 3px;">{{ c.value }}</div>
+              <div style="font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#17533A; margin:6px 0 3px;">{{ c.value }}</div>
               <div style="font-size:11px; color:#B0AB9D;">{{ c.sub }}</div>
             </div>
           </sc-for>
@@ -378,7 +378,7 @@
         <div class="g-3" style="margin-top:14px;">
           <sc-for list="{{ seasonBest }}" as="b" hint-placeholder-count="3">
             <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-radius:14px; padding:14px 16px; display:flex; align-items:center; gap:12px;">
-              <div style="width:36px; height:36px; border-radius:50%; background:#FAF3DC; border:1.5px solid #F0D281; display:flex; align-items:center; justify-content:center; font-family:'Oswald','Pretendard'; font-size:15px; font-weight:700; color:#A5841B;">{{ b.icon }}</div>
+              <div style="width:36px; height:36px; border-radius:50%; background:#FAF3DC; border:1.5px solid #F2C94C; display:flex; align-items:center; justify-content:center; font-family:'Oswald','Pretendard'; font-size:15px; font-weight:700; color:#A5841B;">{{ b.icon }}</div>
               <div>
                 <div style="font-size:11px; font-weight:700; color:#8A8577;">{{ b.title }}</div>
                 <div style="font-size:15px; font-weight:800; margin-top:2px;"><span style="{{ b.blur }}">{{ b.name }} <span style="font-size:12px; font-weight:700; color:#A5841B;">{{ b.sub }}</span></span><sc-if value="{{ b.note }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px; font-weight:700; color:#6B675C; margin-left:8px;">{{ b.note }}</span></sc-if></div>
@@ -405,16 +405,16 @@
           <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;">
             <span style="font-size:13px; font-weight:800;">월별 득점 · 실점</span>
             <span style="display:flex; gap:14px; font-size:11.5px; color:#8A8577;">
-              <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border-radius:2px; background:#113C98; display:inline-block;"></span>득점</span>
+              <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border-radius:2px; background:#17533A; display:inline-block;"></span>득점</span>
               <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border-radius:2px; background:#D9C27A; display:inline-block;"></span>실점</span>
             </span>
           </div>
           <div style="display:flex; align-items:flex-end; gap:8px; height:110px;">
             <sc-for list="{{ monthly }}" as="mo" hint-placeholder-count="12">
               <div onMouseEnter="{{ mo.onEnter }}" onMouseLeave="{{ mo.onLeave }}" onClick="{{ mo.onEnter }}" style="flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; position:relative; cursor:pointer;">
-                <div style="display:{{ mo.tipDisplay }}; position:absolute; top:-6px; left:50%; transform:translateX(-50%); background:#113C98; color:#FFFFFF; font-size:11px; font-weight:700; padding:4px 9px; border-radius:8px; white-space:nowrap; z-index:5;">득점 {{ mo.gf }} · 실점 {{ mo.ga }}</div>
+                <div style="display:{{ mo.tipDisplay }}; position:absolute; top:-6px; left:50%; transform:translateX(-50%); background:#17533A; color:#FFFFFF; font-size:11px; font-weight:700; padding:4px 9px; border-radius:8px; white-space:nowrap; z-index:5;">득점 {{ mo.gf }} · 실점 {{ mo.ga }}</div>
                 <div style="display:flex; align-items:flex-end; justify-content:center; gap:3px; width:100%;">
-                  <div style="flex:0 1 12px; min-width:0; height:{{ mo.gfH }}; background:#113C98; border-radius:3px 3px 0 0;"></div>
+                  <div style="flex:0 1 12px; min-width:0; height:{{ mo.gfH }}; background:#17533A; border-radius:3px 3px 0 0;"></div>
                   <div style="flex:0 1 12px; min-width:0; height:{{ mo.gaH }}; background:#D9C27A; border-radius:3px 3px 0 0;"></div>
                 </div>
                 <div style="font-size:10.5px; color:#B0AB9D;">{{ mo.label }}</div>
@@ -427,7 +427,7 @@
 
     <sc-if value="{{ vMatches }}" hint-placeholder-val="{{ false }}">
       <div data-screen-label="Matches">
-        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #113C98;">경기 결과</div>
+        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #17533A;">경기 결과</div>
         <div style="display:flex; gap:6px; margin-bottom:14px;">
           <sc-for list="{{ matchChips }}" as="ch" hint-placeholder-count="2">
             <div onClick="{{ ch.onClick }}" style="background:{{ ch.bg }}; border:1px solid {{ ch.bd }}; color:{{ ch.color }}; font-size:12px; font-weight:700; padding:6px 14px; border-radius:16px; cursor:pointer;">{{ ch.label }}</div>
@@ -445,19 +445,19 @@
                   <div style="font-size:15.5px; font-weight:700;">{{ m.opponent }}<span title="{{ m.flagTip }}" style="color:#C0392B; font-weight:800;">{{ m.flag }}</span></div>
                   <div style="font-size:11px; color:#B0AB9D; margin-top:2px;">HOME · WHISTLE</div>
                 </div>
-                <div style="font-family:'Oswald','Pretendard'; font-size:21px; font-weight:700; color:#113C98;">{{ m.score }}</div>
+                <div style="font-family:'Oswald','Pretendard'; font-size:21px; font-weight:700; color:#17533A;">{{ m.score }}</div>
                 <div style="width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; background:{{ m.resBg }}; color:{{ m.resColor }};">{{ m.resLabel }}</div>
               </div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:9px; border-top:1px solid #F0EEE7;">
-                <span style="font-size:11px; color:#113C98; background:#EEF2FB; padding:3px 9px; border-radius:8px; font-weight:600;">MVP <sc-for list="{{ m.mvpList }}" as="v" hint-placeholder-count="1"><span class="{{ v.cls }}" onClick="{{ v.onClick }}">{{ v.label }}</span>{{ v.sep }}</sc-for></span>
-                <span onClick="{{ m.onToggle }}" style="font-size:11.5px; color:#113C98; font-weight:700; cursor:pointer;">{{ m.toggleLabel }}</span>
+                <span style="font-size:11px; color:#17533A; background:#EAF4EE; padding:3px 9px; border-radius:8px; font-weight:600;">MVP <sc-for list="{{ m.mvpList }}" as="v" hint-placeholder-count="1"><span class="{{ v.cls }}" onClick="{{ v.onClick }}">{{ v.label }}</span>{{ v.sep }}</sc-for></span>
+                <span onClick="{{ m.onToggle }}" style="font-size:11.5px; color:#17533A; font-weight:700; cursor:pointer;">{{ m.toggleLabel }}</span>
               </div>
               <div style="display:{{ m.detailDisplay }}; margin-top:10px; padding-top:10px; border-top:1px solid #E7E4DB;">
                 <div style="font-size:12px; color:#B0AB9D;">{{ m.detailNote }}</div>
                 <div style="font-size:11px; font-weight:800; color:#C9A227; letter-spacing:.5px; margin-bottom:6px;">{{ m.lineupLabel }}</div>
                 <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px;">
                   <sc-for list="{{ m.lineup }}" as="nm" hint-placeholder-count="6">
-                    <span style="font-size:12px; background:#EEF2FB; color:#113C98; padding:3px 10px; border-radius:10px;">{{ nm }}</span>
+                    <span style="font-size:12px; background:#EAF4EE; color:#17533A; padding:3px 10px; border-radius:10px;">{{ nm }}</span>
                   </sc-for>
                 </div>
                 <div style="font-size:11px; font-weight:800; color:#C9A227; letter-spacing:.5px; margin-bottom:6px;">{{ m.goalLabel }}</div>
@@ -478,7 +478,7 @@
 
     <sc-if value="{{ vPlayers }}" hint-placeholder-val="{{ false }}">
       <div data-screen-label="Players">
-        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #113C98;">선수별 통계</div>
+        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #17533A;">선수별 통계</div>
         <div style="display:flex; gap:6px; margin-bottom:14px;">
           <sc-for list="{{ playerChips }}" as="ch" hint-placeholder-count="4">
             <div onClick="{{ ch.onClick }}" style="background:{{ ch.bg }}; border:1px solid {{ ch.bd }}; color:{{ ch.color }}; font-size:12px; font-weight:700; padding:6px 14px; border-radius:16px; cursor:pointer;">{{ ch.label }}</div>
@@ -508,21 +508,21 @@
 
     <sc-if value="{{ vRecords }}" hint-placeholder-val="{{ false }}">
       <div data-screen-label="Records">
-        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #113C98;">역대 팀 기록</div>
+        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #17533A;">역대 팀 기록</div>
         <div class="g-3" style="margin-bottom:10px;">
-          <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-top:3px solid #113C98; border-radius:14px; padding:14px 12px; text-align:center;">
+          <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-top:3px solid #17533A; border-radius:14px; padding:14px 12px; text-align:center;">
             <div style="font-size:11px; font-weight:700; color:#8A8577;">총 경기</div>
-            <div style="font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#113C98; margin:6px 0 3px;">{{ ovMatches }}</div>
+            <div style="font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#17533A; margin:6px 0 3px;">{{ ovMatches }}</div>
             <div style="font-size:11px; color:#B0AB9D;">{{ ovRecord }}</div>
           </div>
-          <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-top:3px solid #113C98; border-radius:14px; padding:14px 12px; text-align:center;">
+          <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-top:3px solid #17533A; border-radius:14px; padding:14px 12px; text-align:center;">
             <div style="font-size:11px; font-weight:700; color:#8A8577;">통산 승률</div>
-            <div style="font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#113C98; margin:6px 0 3px;">{{ ovRate }}%</div>
+            <div style="font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#17533A; margin:6px 0 3px;">{{ ovRate }}%</div>
             <div style="font-size:11px; color:#B0AB9D;">2000–2026</div>
           </div>
-          <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-top:3px solid #113C98; border-radius:14px; padding:14px 12px; text-align:center;">
+          <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-top:3px solid #17533A; border-radius:14px; padding:14px 12px; text-align:center;">
             <div style="font-size:11px; font-weight:700; color:#8A8577;">득점 / 실점</div>
-            <div style="font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#113C98; margin:6px 0 3px;">{{ ovGf }} / {{ ovGa }}</div>
+            <div style="font-family:'Oswald','Pretendard'; font-size:24px; font-weight:700; color:#17533A; margin:6px 0 3px;">{{ ovGf }} / {{ ovGa }}</div>
             <div style="font-size:11px; color:#B0AB9D;">통산 합계</div>
           </div>
         </div>
@@ -568,11 +568,11 @@
           </sc-for>
         </div>
 
-        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #113C98;">역대 선수 기록</div>
+        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #17533A;">역대 선수 기록</div>
         <div class="g-3" style="margin-bottom:12px;">
           <sc-for list="{{ highlights }}" as="h" hint-placeholder-count="3">
             <div style="background:#FFFFFF; box-shadow:0 3px 12px rgba(59,52,24,.08); border-radius:14px; padding:14px 16px; display:flex; align-items:center; gap:12px;">
-              <div style="width:36px; height:36px; border-radius:50%; background:#FAF3DC; border:1.5px solid #F0D281; display:flex; align-items:center; justify-content:center; font-family:'Oswald','Pretendard'; font-size:14px; font-weight:700; color:#A5841B;">{{ h.icon }}</div>
+              <div style="width:36px; height:36px; border-radius:50%; background:#FAF3DC; border:1.5px solid #F2C94C; display:flex; align-items:center; justify-content:center; font-family:'Oswald','Pretendard'; font-size:14px; font-weight:700; color:#A5841B;">{{ h.icon }}</div>
               <div>
                 <div style="font-size:11px; font-weight:700; color:#8A8577;">{{ h.title }}</div>
                 <div style="font-size:15px; font-weight:800; margin-top:2px;">{{ h.name }} <span style="font-size:12px; font-weight:700; color:#A5841B;">{{ h.sub }}</span></div>
@@ -587,12 +587,12 @@
           <sc-for list="{{ allPlayers }}" as="p" hint-placeholder-count="8">
             <div style="display:grid; grid-template-columns:44px 1.6fr 1fr 1fr 1fr 1fr; align-items:center; padding:8px 16px; border-top:1px solid #F0EEE7; font-size:13px;">
               <span><span style="width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800; background:{{ p.rankBg }}; color:{{ p.rankColor }};">{{ p.rank }}</span></span>
-              <span style="font-weight:700;">{{ p.name }}</span><span style="color:#8A8577;">{{ p.debut }}</span><span>{{ p.ap }}</span><span style="font-weight:700; color:#113C98;">{{ p.goals }}</span><span>{{ p.mvp }}</span>
+              <span style="font-weight:700;">{{ p.name }}</span><span style="color:#8A8577;">{{ p.debut }}</span><span>{{ p.ap }}</span><span style="font-weight:700; color:#17533A;">{{ p.goals }}</span><span>{{ p.mvp }}</span>
             </div>
           </sc-for>
         </div>
 
-        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #113C98;">지역별 경기 기록</div>
+        <div style="font-family:'Oswald','Pretendard'; font-size:16px; font-weight:700; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid #17533A;">지역별 경기 기록</div>
         <div style="display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap;">
           <sc-for list="{{ regionalChips }}" as="ch" hint-placeholder-count="4">
             <div onClick="{{ ch.onClick }}" style="background:{{ ch.bg }}; border:1px solid {{ ch.bd }}; color:{{ ch.color }}; font-size:12px; font-weight:700; padding:6px 14px; border-radius:16px; cursor:pointer;">{{ ch.label }}</div>
@@ -664,8 +664,8 @@
   </div>
 
   <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
-    <div data-screen-label="이름 선택" onClick="{{ closePicker }}" style="position:fixed; inset:0; z-index:200; background:rgba(17,30,60,.45); display:flex; align-items:flex-end; justify-content:center;">
-      <div onClick="{{ stop }}" style="width:100%; max-width:560px; max-height:82vh; background:#FFFFFF; border-radius:18px 18px 0 0; display:flex; flex-direction:column; box-shadow:0 -6px 24px rgba(17,30,60,.2);">
+    <div data-screen-label="이름 선택" onClick="{{ closePicker }}" style="position:fixed; inset:0; z-index:200; background:rgba(12,48,30,.45); display:flex; align-items:flex-end; justify-content:center;">
+      <div onClick="{{ stop }}" style="width:100%; max-width:560px; max-height:82vh; background:#FFFFFF; border-radius:18px 18px 0 0; display:flex; flex-direction:column; box-shadow:0 -6px 24px rgba(12,48,30,.2);">
         <div style="padding:18px 20px 12px; border-bottom:1px solid #F0EEE7;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div style="font-size:16px; font-weight:800;">내 이름 선택</div>
@@ -687,7 +687,7 @@
     </div>
   </sc-if>
 
-  <div style="position:fixed; bottom:0; left:0; right:0; z-index:100; background:#FFFFFF; border-top:1px solid #E7E4DB; box-shadow:0 -2px 10px rgba(17,30,60,.08);">
+  <div style="position:fixed; bottom:0; left:0; right:0; z-index:100; background:#FFFFFF; border-top:1px solid #E7E4DB; box-shadow:0 -2px 10px rgba(12,48,30,.08);">
     <div style="max-width:960px; margin:0 auto; display:flex;">
       <sc-for list="{{ tabsBottom }}" as="t" hint-placeholder-count="5">
         <div onClick="{{ t.onClick }}" style="flex:1; text-align:center; padding:12px 4px calc(13px + env(safe-area-inset-bottom)); cursor:pointer; font-size:13px; font-weight:700; color:{{ t.color }}; border-top:3px solid {{ t.bd }};">{{ t.label }}</div>

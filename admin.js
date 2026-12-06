@@ -83,7 +83,7 @@ const localDate = () => { const n = new Date(); return new Date(n - n.getTimezon
 // 킥오프가 지났는지(메인 사이트와 같은 기준) — 시간이 비어 있으면 그날 하루는 다가오는 경기로 본다
 const isPast = s => s.date < localDate() || (s.date === localDate() && !!s.time && s.time.slice(0, 5) <= nowHM());
 const RES = { win: ['승', '#E4F5EA', '#15803D'], draw: ['무', '#FAF3DC', '#A5841B'], loss: ['패', '#FBE9E9', '#C0392B'] };
-const sw = on => ({ bg: on ? '#113C98' : '#D9D5CA', knob: on ? '23px' : '3px' });
+const sw = on => ({ bg: on ? '#17533A' : '#D9D5CA', knob: on ? '23px' : '3px' });
 const regionOf = text => REGIONS.find(r => (text || '').includes(r)) || '';
 const splitVenue = v => {
   const s = (v || '').trim();
@@ -616,8 +616,8 @@ class AdminApp {
     const pending = past.filter(r => r.kind === 'pending').length;
     const tabs = [['games', '경기'], ['players', '선수'], ['settings', '설정']].map(([k, l]) => ({
       label: l, badge: k === 'games' && pending ? pending : 0, hasBadge: k === 'games' && pending > 0,
-      onClick: () => this.setState({ tab: k, view: null, q: '', pq: '' }), color: s.tab === k ? '#113C98' : '#8A8577', bd: s.tab === k ? '#113C98' : 'transparent',
-      sbg: s.tab === k ? '#0C2E78' : 'transparent', sfg: s.tab === k ? '#F0D281' : '#CBD8F5'
+      onClick: () => this.setState({ tab: k, view: null, q: '', pq: '' }), color: s.tab === k ? '#17533A' : '#8A8577', bd: s.tab === k ? '#17533A' : 'transparent',
+      sbg: s.tab === k ? '#0E3F27' : 'transparent', sfg: s.tab === k ? '#F2C94C' : '#C6E0CF'
     }));
     const ready = !s.loggedOut && !s.booting;
     const inList = ready && !s.view;
@@ -645,12 +645,12 @@ class AdminApp {
         counts: [
           { label: '참석', n: attend.length, bg: '#E4F5EA', fg: '#15803D' },
           { label: '불참', n: absent.length, bg: '#FBE9E9', fg: '#C0392B' },
-          { label: '용병', n: guestN, bg: '#EEF2FB', fg: '#113C98' }
+          { label: '용병', n: guestN, bg: '#EAF4EE', fg: '#17533A' }
         ],
         groups: [
           g('참석', names(attend), '#15803D', '#E4F5EA', '#15803D'),
           g('불참', names(absent), '#C0392B', '#FBE9E9', '#C0392B'),
-          g('용병', guestRows.map(r => (byId(r.player_id)?.name || '?') + ' +' + r.guests), '#113C98', '#EEF2FB', '#113C98'),
+          g('용병', guestRows.map(r => (byId(r.player_id)?.name || '?') + ' +' + r.guests), '#17533A', '#EAF4EE', '#17533A'),
           g('미응답', noAnswer.map(p => p.name), '#6B675C', '#F3F1EA', '#6B675C')
         ]
       };
@@ -692,7 +692,7 @@ class AdminApp {
       lineupChips = visible.map(p => {
         const on = !!f.lineup[p.id], def = isDef(p);
         return { name: p.name, num: p.num, def: def ? '1' : '0', disp: (s.q ? matchName(p.name, s.q) : def) ? 'flex' : 'none', weight: on ? 800 : 600,
-          bg: on ? '#113C98' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1A1A1A', bd: on ? '#113C98' : '#E7E4DB', numFg: on ? '#F0D281' : '#8A8577',
+          bg: on ? '#17533A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1A1A1A', bd: on ? '#17533A' : '#E7E4DB', numFg: on ? '#F2C94C' : '#8A8577',
           onClick: () => this.editF({ lineup: { ...f.lineup, [p.id]: !on }, mvps: on ? f.mvps.filter(x => x !== p.id) : f.mvps }) };
       });
       noLineupHit = !!s.q && !visible.some(p => matchName(p.name, s.q));
@@ -707,7 +707,7 @@ class AdminApp {
       }));
       mvpChips = inLine.map(p => {
         const on = f.mvps.includes(p.id);
-        return { name: p.name, mark: on ? '★ ' : '', bg: on ? '#F0D281' : '#FFFFFF', fg: on ? '#113C98' : '#1A1A1A', bd: on ? '#F0D281' : '#E7E4DB', onClick: () => this.editF({ mvps: on ? f.mvps.filter(x => x !== p.id) : [...f.mvps, p.id] }) };
+        return { name: p.name, mark: on ? '★ ' : '', bg: on ? '#F2C94C' : '#FFFFFF', fg: on ? '#17533A' : '#1A1A1A', bd: on ? '#F2C94C' : '#E7E4DB', onClick: () => this.editF({ mvps: on ? f.mvps.filter(x => x !== p.id) : [...f.mvps, p.id] }) };
       });
       mvpEmpty = !inLine.length;
     }
@@ -716,7 +716,7 @@ class AdminApp {
     if (s.view === 'schedule' && s.sched) {
       const f = s.sched, hasMap = f.address.trim().length >= 4;
       const bad = '#C0392B', ok = '#E7E4DB';
-      sf = { ...f, title: f.isEdit ? '일정 수정' : '새 일정 추가', hasMap, noMap: !hasMap, mapBg: hasMap ? '#0E3182' : '#F3F1EA',
+      sf = { ...f, title: f.isEdit ? '일정 수정' : '새 일정 추가', hasMap, noMap: !hasMap, mapBg: hasMap ? '#0F4229' : '#F3F1EA',
         venueOrAddr: f.venue ? f.venue + ' · ' + f.address : f.address,
         dateBd: f.tried && !f.date ? bad : ok, oppBd: f.tried && !f.opp.trim() ? bad : ok,
         onDate: e => this.typeS({ date: e.target.value }), onTime: e => this.typeS({ time: e.target.value }), onOpp: e => this.typeS({ opp: e.target.value }),
@@ -727,13 +727,13 @@ class AdminApp {
     }
 
     const SB = {
-      saving: { label: '저장 중…', bg: '#113C98', opacity: 0.6, dot: '#3A66C9', color: '#113C98', status: '서버에 저장하고 있어요' },
+      saving: { label: '저장 중…', bg: '#17533A', opacity: 0.6, dot: '#3A66C9', color: '#17533A', status: '서버에 저장하고 있어요' },
       ok: { label: '✓ 저장됨', bg: '#15803D', opacity: 1, dot: '#15803D', color: '#15803D', status: s.savedAt + ' 저장 완료' },
       err: { label: '다시 시도', bg: '#C0392B', opacity: 1, dot: '#C0392B', color: '#C0392B', status: '저장 실패 · 입력 내용은 유지됨' }
     };
     const sb = SB[s.save] || (s.dirty
-      ? { label: '저장', bg: '#113C98', opacity: 1, dot: '#E0B94B', color: '#A5841B', status: '저장 안 된 변경 사항 있음' }
-      : { label: '저장', bg: '#113C98', opacity: 1, dot: '#D9D5CA', color: '#8A8577', status: '변경 사항 없음' });
+      ? { label: '저장', bg: '#17533A', opacity: 1, dot: '#E0B94B', color: '#A5841B', status: '저장 안 된 변경 사항 있음' }
+      : { label: '저장', bg: '#17533A', opacity: 1, dot: '#D9D5CA', color: '#8A8577', status: '변경 사항 없음' });
 
     const MSG = { saving: ['저장 중…', '#6B675C'], ok: ['✓ 저장됨', '#15803D'], err: ['저장 실패 · 되돌림', '#C0392B'] };
     // 선수 표: 번호 있는 선수 먼저(번호순), 그다음 이름순
@@ -746,7 +746,7 @@ class AdminApp {
       return {
         num: p.num, name: p.name, disp: matchName(p.name, s.pq) ? 'grid' : 'none', nameColor: p.active ? '#1A1A1A' : '#8A8577', rowBg: s.rowMsg[p.id] === 'err' ? '#FDF3F3' : '#FFFFFF',
         msg: m[0], hasMsg: !!m[0], msgColor: m[1], aBg: a.bg, aKnob: a.knob, mBg: g.bg, mKnob: g.knob, rBg: rs.bg, rKnob: rs.knob,
-        rTag: p.own == null ? '자동' : '직접', rTagColor: p.own == null ? '#8A8577' : '#113C98',
+        rTag: p.own == null ? '자동' : '직접', rTagColor: p.own == null ? '#8A8577' : '#17533A',
         onNum: e => { this._orig = this._orig || {}; this._orig[p.id] = this._orig[p.id] || orig; const v = e.target.value.replace(/\D/g, ''); e.target.value = v; this.quiet({ players: this.state.players.map(x => x.id === p.id ? { ...x, num: v } : x) }); },
         onName: e => { this._orig = this._orig || {}; this._orig[p.id] = this._orig[p.id] || orig; const v = e.target.value; this.quiet({ players: this.state.players.map(x => x.id === p.id ? { ...x, name: v } : x) }); },
         onBlur: () => {
@@ -774,7 +774,7 @@ class AdminApp {
     const seasonRows = Array.from({ length: 6 }, (_, i) => year - i).map(y => {
       const on = !hidden.includes(y), k = sw(on), m = MSG[s.seasonMsg[y]] || ['', ''];
       const missing = s.mvpHidden === 'missing';
-      return { season: y, st: missing ? '설정 표 없음 (SQL 실행 필요)' : on ? '공개' : '비공개 (가려짐)', stColor: on && !missing ? '#113C98' : '#8A8577', bg: missing ? '#D9D5CA' : k.bg, knob: k.knob, msg: m[0], hasMsg: !!m[0], msgColor: m[1], onClick: () => this.toggleSeason(y) };
+      return { season: y, st: missing ? '설정 표 없음 (SQL 실행 필요)' : on ? '공개' : '비공개 (가려짐)', stColor: on && !missing ? '#17533A' : '#8A8577', bg: missing ? '#D9D5CA' : k.bg, knob: k.knob, msg: m[0], hasMsg: !!m[0], msgColor: m[1], onClick: () => this.toggleSeason(y) };
     });
 
     const t = s.toast;
@@ -783,7 +783,7 @@ class AdminApp {
       pin: s.pin, onPin: e => { const v = e.target.value.replace(/\D/g, '').slice(0, 8); if (v !== e.target.value) e.target.value = v; this.quiet({ pin: v }); },
       onPinKey: e => { if (e.key === 'Enter' && !e.isComposing) this.tryLogin(); },
       pinBd: s.pinErr ? '#C0392B' : '#E7E4DB', loginOp: Date.now() >= s.lockUntil ? 1 : 0.45,
-      toggleKeep: () => this.setState({ keep: !s.keep }), keepBg: s.keep ? '#113C98' : '#FFFFFF', keepBd: s.keep ? '#113C98' : '#C9C4B5', keepMark: s.keep ? '✓' : '',
+      toggleKeep: () => this.setState({ keep: !s.keep }), keepBg: s.keep ? '#17533A' : '#FFFFFF', keepBd: s.keep ? '#17533A' : '#C9C4B5', keepMark: s.keep ? '✓' : '',
       accountLabel: '운영진 PIN으로 로그인 중' + (this._keep ? ' · 이 기기에서 유지' : ''),
       deleteMatch: () => this.deleteMatch(),
       vGames: inList && s.tab === 'games', vPlayers: inList && s.tab === 'players', vSettings: inList && s.tab === 'settings',
@@ -811,7 +811,7 @@ class AdminApp {
       newNum: s.newNum, newName: s.newName,
       onNewNum: e => { const v = e.target.value.replace(/\D/g, ''); if (v !== e.target.value) e.target.value = v; this.quiet({ newNum: v }); },
       onNewName: e => this.quiet({ newName: e.target.value }),
-      addPlayer: () => this.addPlayer(), sheetErr: s.sheetErr, sheetBtnLabel: s.sheetBusy ? '저장 중…' : '추가', sheetBtnOp: s.sheetBusy ? 0.6 : 1, sheetBtnBg: s.sheetErr && !s.sheetBusy ? '#C0392B' : '#113C98'
+      addPlayer: () => this.addPlayer(), sheetErr: s.sheetErr, sheetBtnLabel: s.sheetBusy ? '저장 중…' : '추가', sheetBtnOp: s.sheetBusy ? 0.6 : 1, sheetBtnBg: s.sheetErr && !s.sheetBusy ? '#C0392B' : '#17533A'
     };
   }
 }
