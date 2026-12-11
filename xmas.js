@@ -8,9 +8,9 @@
     // PC: 트리 둘레에만 작은 눈(날씨와 상관없이, 12월 장식). 움직임 줄이기면 없음
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var g = document.createElement('div'); g.className = 'xmas-corner-snow'; g.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < 18; i++) { var f = document.createElement('i'); var sz = 2.5 + Math.random() * 3.5;
+    for (var i = 0; i < 18; i++) { var f = document.createElement('i'); var sz = 4 + Math.random() * 4;
       f.style.left = (Math.random() * 100).toFixed(1) + '%'; f.style.width = f.style.height = sz.toFixed(1) + 'px';
-      f.style.opacity = (0.55 + Math.random() * 0.4).toFixed(2);
+      f.style.opacity = (0.8 + Math.random() * 0.2).toFixed(2);
       f.style.animationDuration = (5 + Math.random() * 5).toFixed(1) + 's, ' + (2.5 + Math.random() * 2.5).toFixed(1) + 's';
       f.style.animationDelay = (-Math.random() * 10).toFixed(1) + 's, ' + (-Math.random() * 3).toFixed(1) + 's';
       g.appendChild(f); }
