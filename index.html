@@ -103,18 +103,18 @@
 
         <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
           <div style="background:#17533A; border-radius:14px; overflow:hidden; box-shadow:0 3px 12px rgba(12,48,30,.18);">
-            <div style="background:linear-gradient(90deg,#D8392B 0 50%,#17533A 50% 100%); padding:{{ ui.heroPad }}; display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px;">
+            <div style="padding:{{ ui.heroPad }}; display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px;">
               <div style="display:flex; flex-direction:column; align-items:flex-start; gap:8px;">
                 <div style="background:#F2C94C; color:#17533A; font-family:'Oswald','Pretendard'; font-size:13px; font-weight:700; letter-spacing:1px; padding:3px 10px; border-radius:8px;">{{ next.dday }}</div>
-                <div style="font-family:'Oswald','Pretendard'; font-size:44px; font-weight:700; color:#FFFFFF; line-height:1;">{{ next.dateShort }}</div>
-                <div style="font-size:13px; color:#FFE3DC;">{{ next.when }}</div>
+                <div style="font-family:'Oswald','Pretendard'; font-size:44px; font-weight:700; color:#F2C94C; line-height:1;">{{ next.dateShort }}</div>
+                <div style="font-size:13px; color:#A9CDB6;">{{ next.when }}</div>
               </div>
               <div style="flex:1; min-width:150px;">
-                <div style="font-size:12px; font-weight:800; color:#FFFFFF; opacity:.9; letter-spacing:1.5px;">WHISTLE LEAGUE</div>
+                <div style="font-size:12px; font-weight:800; color:#F2C94C; letter-spacing:1.5px;">WHISTLE LEAGUE</div>
                 <div style="font-size:22px; font-weight:800; color:#FFFFFF; margin-top:4px;">vs {{ next.opponent }}</div>
-                <div style="font-size:12.5px; color:#FFFFFF; opacity:.92; margin-top:8px;">{{ next.venue }}</div>
+                <div style="font-size:12.5px; color:#C6E0CF; margin-top:8px;">{{ next.venue }}</div>
                 <sc-if value="{{ next.hasMap }}" hint-placeholder-val="{{ true }}">
-                  <div style="font-size:12.5px; color:#FFFFFF; opacity:.8; margin-top:2px;">{{ next.addressDot }}<sc-if value="{{ next.mapLink }}" hint-placeholder-val="{{ true }}"><a href="{{ next.mapUrl }}" target="_blank" rel="noopener" style="color:#F2C94C; font-weight:700;">지도 보기</a></sc-if><sc-if value="{{ next.mapToggle }}" hint-placeholder-val="{{ false }}"><span onClick="{{ next.toggleMap }}" style="display:inline-block; padding:6px 0; color:#F2C94C; font-weight:700; cursor:pointer;">{{ next.mapToggleLabel }}</span></sc-if></div>
+                  <div style="font-size:12.5px; color:#A9CDB6; margin-top:2px;">{{ next.addressDot }}<sc-if value="{{ next.mapLink }}" hint-placeholder-val="{{ true }}"><a href="{{ next.mapUrl }}" target="_blank" rel="noopener" style="color:#F2C94C; font-weight:700;">지도 보기</a></sc-if><sc-if value="{{ next.mapToggle }}" hint-placeholder-val="{{ false }}"><span onClick="{{ next.toggleMap }}" style="display:inline-block; padding:6px 0; color:#F2C94C; font-weight:700; cursor:pointer;">{{ next.mapToggleLabel }}</span></sc-if></div>
                 </sc-if>
                 <sc-if value="{{ next.note }}" hint-placeholder-val="{{ false }}">
                   <div style="font-size:12.5px; color:#A9CDB6; margin-top:6px;">{{ next.note }}</div>

@@ -25,5 +25,19 @@
     }
     document.body.appendChild(box);
   }
-  if (document.body) snow(); else document.addEventListener('DOMContentLoaded', snow);
+  function start() { if (document.body) snow(); else document.addEventListener('DOMContentLoaded', snow); }
+  // 눈은 서울에 지금 실제로 눈이 올 때만 (Open-Meteo 현재 날씨, 키 없음). 30분 동안 결과 저장. 확인용: 주소 끝 #snow
+  if (location.hash === '#snow') return start();
+  var KEY = 'whistle.snowNow';
+  try { var c = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < 30 * 60 * 1000) { if (c.snow) start(); return; } } catch (e) {}
+  var SNOW = [71, 73, 75, 77, 85, 86]; // 눈·눈날림·소낙눈
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=127.0&current=weather_code,snowfall&timezone=Asia%2FSeoul')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var cur = (d && d.current) || {};
+      var on = SNOW.indexOf(cur.weather_code) >= 0 || cur.snowfall > 0;
+      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), snow: on })); } catch (e) {}
+      if (on) start();
+    })
+    .catch(function () {}); // 날씨를 못 받으면 눈 없음
 })();
