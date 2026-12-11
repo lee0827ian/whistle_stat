@@ -140,6 +140,10 @@ select:focus-visible { outline: 2px solid #F2C94C; outline-offset: 2px; }
 html.xmas .xmas-tree-title { display: block; flex: none; width: 22px; height: 27px; margin-bottom: 1px; }
 html.xmas .xmas-corner { display: none; position: fixed; right: 28px; bottom: 72px; z-index: 95; width: 136px; height: 168px; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(12,48,30,.18)); }
 html.xmas .xmas-corner svg { display: block; width: 100%; height: 100%; }
+.xmas-corner-snow { display: none; position: fixed; right: 0; bottom: 64px; width: 230px; height: 260px; z-index: 94; pointer-events: none; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%); }
+.xmas-corner-snow i { position: absolute; top: -8px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 2px rgba(23,83,58,.55); animation-name: xmas-fall-corner, xmas-sway; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: normal, alternate; }
+@keyframes xmas-fall-corner { to { transform: translateY(270px); } }
+@media (min-width: 1200px) { html.xmas .xmas-corner-snow { display: block; } }
 @media (min-width: 1200px) { html.xmas .xmas-corner { display: block; } html.xmas .xmas-tree-title { display: none; } }
 html.xmas .xmas-tree .star { transform-origin: 13px 5px; animation: xmas-twinkle 2.4s ease-in-out infinite; }
 html.xmas .xmas-tree .bulb { animation: xmas-twinkle 1.8s ease-in-out infinite; }
@@ -150,4 +154,4 @@ html.xmas .xmas-tree .bulb.b3 { animation-delay: 1.2s; }
 .xmas-snow i { position: absolute; top: -10px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 3px rgba(23,83,58,.25); animation-name: xmas-fall, xmas-sway; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: normal, alternate; }
 @keyframes xmas-fall { to { transform: translateY(calc(100vh + 20px)); } }
 @keyframes xmas-sway { from { margin-left: -8px; } to { margin-left: 8px; } }
-@media (prefers-reduced-motion: reduce) { html.xmas .xmas-tree .star, html.xmas .xmas-tree .bulb { animation: none; } .xmas-snow { display: none; } }
+@media (prefers-reduced-motion: reduce) { html.xmas .xmas-tree .star, html.xmas .xmas-tree .bulb { animation: none; } .xmas-snow, .xmas-corner-snow { display: none !important; } }
