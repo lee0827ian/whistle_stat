@@ -3,6 +3,9 @@
   var now = new Date();
   if (now.getMonth() !== 11) return; // 12월만
   document.documentElement.classList.add('xmas');
+  var TREE = "<svg viewBox=\"0 0 26 32\" aria-hidden=\"true\"><path class=\"star\" d=\"M13 1.5l1.3 2.7 3 .4-2.2 2 .6 2.9L13 8.1l-2.7 1.4.6-2.9-2.2-2 3-.4z\" fill=\"#F2C94C\"/><path d=\"M13 7l5 7h-2.5l5 7h-3l5.5 7H3l5.5-7h-3l5-7H8z\" fill=\"#2E9A5E\"/><rect x=\"11\" y=\"28\" width=\"4\" height=\"3.5\" rx=\".8\" fill=\"#8A5A2B\"/><circle class=\"bulb\" cx=\"11\" cy=\"15\" r=\"1.4\" fill=\"#D8392B\"/><circle class=\"bulb b2\" cx=\"15.5\" cy=\"20\" r=\"1.4\" fill=\"#F2C94C\"/><circle class=\"bulb b3\" cx=\"10\" cy=\"24.5\" r=\"1.4\" fill=\"#FFFFFF\"/><circle class=\"bulb\" cx=\"17\" cy=\"25.5\" r=\"1.4\" fill=\"#D8392B\"/></svg>";
+  function corner() { if (document.querySelector('.xmas-corner')) return; var d = document.createElement('div'); d.className = 'xmas-corner xmas-tree'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = TREE; document.body.appendChild(d); }
+  if (document.body) corner(); else document.addEventListener('DOMContentLoaded', corner);
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // 움직임 줄이기면 눈 없음
   function snow() {
     if (document.querySelector('.xmas-snow')) return;
