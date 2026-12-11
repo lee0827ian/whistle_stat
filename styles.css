@@ -134,3 +134,17 @@ select:focus-visible { outline: 2px solid #F2C94C; outline-offset: 2px; }
 @keyframes pcRays { to { transform: translate(-50%, -50%) rotate(360deg); } }
 @keyframes pcFade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pc-card, .pc-stage::before, .pc-card::after { animation: none; } .pc-card::after { display: none; } }
+
+/* ── 12월 장식(xmas.js가 12월에만 html.xmas를 붙임) ── */
+.xmas-tree { display: none; }
+html.xmas .xmas-tree { display: block; flex: none; width: 26px; height: 32px; margin-left: 2px; align-self: center; }
+html.xmas .xmas-tree .star { transform-origin: 13px 5px; animation: xmas-twinkle 2.4s ease-in-out infinite; }
+html.xmas .xmas-tree .bulb { animation: xmas-twinkle 1.8s ease-in-out infinite; }
+html.xmas .xmas-tree .bulb.b2 { animation-delay: .6s; }
+html.xmas .xmas-tree .bulb.b3 { animation-delay: 1.2s; }
+@keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.xmas-snow { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+.xmas-snow i { position: absolute; top: -10px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 3px rgba(23,83,58,.25); animation-name: xmas-fall, xmas-sway; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: normal, alternate; }
+@keyframes xmas-fall { to { transform: translateY(calc(100vh + 20px)); } }
+@keyframes xmas-sway { from { margin-left: -8px; } to { margin-left: 8px; } }
+@media (prefers-reduced-motion: reduce) { html.xmas .xmas-tree .star, html.xmas .xmas-tree .bulb { animation: none; } .xmas-snow { display: none; } }
