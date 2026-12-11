@@ -25,10 +25,10 @@
     var n = window.innerWidth < 600 ? 22 : 40;
     for (var i = 0; i < n; i++) {
       var f = document.createElement('i');
-      var size = 3 + Math.random() * 4;
+      var size = 4 + Math.random() * 4;
       f.style.left = (Math.random() * 100).toFixed(2) + '%';
       f.style.width = f.style.height = size.toFixed(1) + 'px';
-      f.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+      f.style.opacity = (0.8 + Math.random() * 0.2).toFixed(2);
       f.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + 's, ' + (3 + Math.random() * 3).toFixed(1) + 's';
       f.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's, ' + (-Math.random() * 3).toFixed(1) + 's';
       box.appendChild(f);
