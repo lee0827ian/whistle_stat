@@ -1,6 +1,6 @@
-// 시즌 MVP 발표 팝업(복권처럼 긁어서 확인). 관리자 설정 탭에서 그 시즌 MVP를 '공개'로 바꾸면 그때부터 뜨고, 가림 상태면 아무것도 안 한다.
+// 시즌 시상 팝업(복권처럼 긁어서 확인): MVP → 득점왕 → 참여왕 순서로 한 장씩. 관리자 설정 탭에서 그 시즌 MVP를 '공개'로 바꾸면 그때부터 뜨고, 가림 상태면 아무것도 안 한다.
 // 처음에는 이름 자리가 금색 칠로 덮여 있고, 손가락(마우스)으로 긁으면 벗겨진다. 절반을 긁으면 전부 열리고 화면 가득 꽃가루가 날린다. '바로 공개' 버튼으로도 열 수 있다.
-// 수상자는 사이트 집계(season_player_stats)에서 MVP 횟수가 가장 많은 선수 — 동률이면 함께 보여 준다.
+// 수상자는 사이트 집계(season_player_stats)에서 각각 MVP 횟수 · 골 · 출전이 가장 많은 선수 — 동률이면 함께 보여 준다.
 // 이미 본 사람에게도 들어올 때마다 뜬다(본 것을 기억하지 않음). UNTIL 날짜가 지나면 저절로 안 뜬다.
 // 확인용: 주소 끝에 #mvp 를 붙이면 가림·기간과 상관없이 바로 뜬다(가림 상태에서는 운영진만 주소를 알고 확인).
 (function () {
@@ -20,9 +20,31 @@
       .then(function (r) { if (!r.ok) throw new Error('Supabase ' + r.status); return r.json(); });
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var STAR = '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" fill="#17533A"/></svg>';
+
+  // 상 3개. rows = 그 시즌 선수별 { name, appearances, goals, mvp }, total = 그 시즌 경기 수. 값이 0이면 그 상은 건너뜀
+  function awards(rows, total) {
+    function top(key) {
+      var best = 0; rows.forEach(function (r) { best = Math.max(best, Number(r[key]) || 0); });
+      return best > 0 ? rows.filter(function (r) { return Number(r[key]) === best; }) : [];
+    }
+    var num = function (v) { return Number(v) || 0; };
+    var list = [
+      { title: 'MVP', ko: false, medal: null, ask: '올해의 MVP는?', name: '올해의 MVP', coat: 'MVP가', winners: top('mvp'),
+        pill: function (w) { return '경기 MVP ' + num(w.mvp) + '회'; },
+        sub: function (w) { return '출전 ' + num(w.appearances) + '경기 · ' + num(w.goals) + '골'; } },
+      { title: '득점왕', ko: true, medal: '골', ask: '올해의 득점왕은?', name: '올해의 득점왕', coat: '득점왕이', winners: top('goals'),
+        pill: function (w) { return num(w.goals) + '골'; },
+        sub: function (w) { var a = num(w.appearances); return '출전 ' + a + '경기' + (a ? ' · 경기당 ' + (num(w.goals) / a).toFixed(1) + '골' : ''); } },
+      { title: '참여왕', ko: true, medal: '출', ask: '올해의 참여왕은?', name: '올해의 참여왕', coat: '참여왕이', winners: top('appearances'),
+        pill: function (w) { return num(w.appearances) + '경기 출전'; },
+        sub: function (w) { return total ? '시즌 ' + total + '경기 중 ' + num(w.appearances) + '경기' : ''; } }
+    ];
+    return list.filter(function (a) { return a.winners.length; });
+  }
 
   // 긁는 칠: 금색 바탕 + 안내 글자를 그린 캔버스. 긁은 자리는 지워져 아래 글자가 보인다.
-  function coat(box, onOpen) {
+  function coat(box, what, onOpen) {
     var cv = el('canvas', 'mvp-coat'); cv.setAttribute('aria-hidden', 'true');
     box.appendChild(cv);
     var r = box.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -36,7 +58,7 @@
     for (var i = 0; i < 46; i++) { c.beginPath(); c.arc(Math.random() * W, Math.random() * H, 0.8 + Math.random() * 1.6, 0, 6.3); c.fill(); }
     c.fillStyle = '#17533A'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = "800 19px 'Pretendard','Apple SD Gothic Neo',sans-serif"; c.fillText('여기를 긁어 보세요', W / 2, H / 2 - 10);
-    c.font = "600 12.5px 'Pretendard','Apple SD Gothic Neo',sans-serif"; c.fillStyle = 'rgba(23,83,58,.75)'; c.fillText('손가락으로 문지르면 MVP가 나와요', W / 2, H / 2 + 14);
+    c.font = "600 12.5px 'Pretendard','Apple SD Gothic Neo',sans-serif"; c.fillStyle = 'rgba(23,83,58,.75)'; c.fillText('손가락으로 문지르면 ' + what + ' 나와요', W / 2, H / 2 + 14);
     c.globalCompositeOperation = 'destination-out'; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = 40;
 
     var down = false, last = null, moves = 0, done = false;
@@ -113,72 +135,80 @@
     }
   }
 
-  function show(winners) {
-    if (document.querySelector('.mvp-pop')) return;
-    var w0 = winners[0], co = winners.length > 1;
-    var wrap = el('div', 'mvp-pop'); wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', SEASON + ' 시즌 MVP 발표');
-    var card = el('div', 'mvp-card');
-
-    var head = el('div', 'mvp-head');
-    head.appendChild(el('div', 'mvp-season', SEASON + ' SEASON'));
-    head.appendChild(el('div', 'mvp-title', 'MVP'));
-    var medal = el('div', 'mvp-medal'); medal.setAttribute('aria-hidden', 'true');
-    medal.innerHTML = '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z" fill="#17533A"/></svg>';
-    head.appendChild(medal);
-    card.appendChild(head);
-
-    var body = el('div', 'mvp-body');
-    var kicker = el('div', 'mvp-kicker', co ? '올해의 공동 MVP는?' : '올해의 MVP는?');
-    body.appendChild(kicker);
-    var secret = el('div', 'mvp-secret');
-    var inner = el('div', 'mvp-secret-in'); inner.setAttribute('aria-hidden', 'true');   // 긁기 전에는 화면 읽기에서도 가림
-    inner.appendChild(el('div', 'mvp-name' + (co ? ' mvp-name-co' : ''), winners.map(function (w) { return w.name; }).join(' · ')));
-    inner.appendChild(el('div', 'mvp-count', '경기 MVP ' + w0.mvp + '회' + (co ? ' (동률)' : '')));
-    if (!co) inner.appendChild(el('div', 'mvp-sub', '출전 ' + (w0.appearances || 0) + '경기 · ' + (w0.goals || 0) + '골'));
-    secret.appendChild(inner);
-    body.appendChild(secret);
-    var cheer = el('div', 'mvp-cheer mvp-wait', '축하합니다! 한 해 동안 고생 많으셨습니다.');
-    body.appendChild(cheer);
-
-    var btns = el('div', 'mvp-btns');
-    function close() {
-      document.removeEventListener('keydown', onKey);
-      wrap.remove();
-    }
+  function show(list) {
+    if (document.querySelector('.mvp-pop') || !list.length) return;
+    var wrap = el('div', 'mvp-pop'); wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', SEASON + ' 시즌 시상');
+    var opened = false;
+    function close() { document.removeEventListener('keydown', onKey); wrap.remove(); }
     function onKey(e) { if (e.key === 'Escape') close(); }
     function button(cls, text, fn) { var b = el('button', 'mvp-btn ' + cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
 
-    var opened = false, openCoat = null;
-    function revealed() {
-      if (opened) return; opened = true;
-      inner.removeAttribute('aria-hidden');
-      kicker.textContent = co ? '올해의 공동 MVP' : '올해의 MVP';
-      cheer.classList.remove('mvp-wait');
-      card.classList.add('mvp-open');
-      if (!calm) party(wrap, medal);
-      btns.textContent = '';
-      winners.slice(0, 2).forEach(function (w) {
-        btns.appendChild(button('mvp-btn-line', co ? w.name + ' 카드' : '선수 카드 보기', function () {
-          close();
-          try { window.WhistleCard.open(w.name, document.body, whistleApp, MVP_HIDDEN_SEASONS); } catch (e) {}
-        }));
-      });
-      var ok = button('mvp-btn-fill', '확인', close);
-      btns.appendChild(ok);
-      try { ok.focus({ preventScroll: true }); } catch (e) {}
-    }
-    // 긁기 전: 바로 공개(긁기 어려운 사람·키보드용) / 닫기
-    btns.appendChild(button('mvp-btn-line', '닫기', close));
-    btns.appendChild(button('mvp-btn-fill', '바로 공개', function () { if (openCoat) openCoat(); else revealed(); }));
-    body.appendChild(btns);
-    card.appendChild(body);
+    function step(i) {
+      var a = list[i], winners = a.winners, w0 = winners[0], co = winners.length > 1, lastStep = i === list.length - 1;
+      opened = false;
+      wrap.textContent = '';   // 앞 장의 카드와 꽃가루를 걷어 냄
+      var card = el('div', 'mvp-card');
 
-    wrap.appendChild(card);
+      var head = el('div', 'mvp-head');
+      head.appendChild(el('div', 'mvp-season', SEASON + ' SEASON'));
+      head.appendChild(el('div', 'mvp-title' + (a.ko ? ' mvp-title-ko' : ''), a.title));
+      if (list.length > 1) {
+        var dots = el('div', 'mvp-dots'); dots.setAttribute('aria-label', (i + 1) + ' / ' + list.length);
+        list.forEach(function (x, k) { dots.appendChild(el('i', k === i ? 'on' : '')); });
+        head.appendChild(dots);
+      }
+      var medal = el('div', 'mvp-medal'); medal.setAttribute('aria-hidden', 'true');
+      if (a.medal) medal.textContent = a.medal; else medal.innerHTML = STAR;
+      head.appendChild(medal);
+      card.appendChild(head);
+
+      var body = el('div', 'mvp-body');
+      var kicker = el('div', 'mvp-kicker', a.ask);
+      body.appendChild(kicker);
+      var secret = el('div', 'mvp-secret');
+      var inner = el('div', 'mvp-secret-in'); inner.setAttribute('aria-hidden', 'true');   // 긁기 전에는 화면 읽기에서도 가림
+      inner.appendChild(el('div', 'mvp-name' + (co ? ' mvp-name-co' : ''), winners.map(function (w) { return w.name; }).join(' · ')));
+      inner.appendChild(el('div', 'mvp-count', a.pill(w0) + (co ? ' (동률)' : '')));
+      var sub = co ? '' : a.sub(w0);
+      if (sub) inner.appendChild(el('div', 'mvp-sub', sub));
+      secret.appendChild(inner);
+      body.appendChild(secret);
+      var cheer = el('div', 'mvp-cheer mvp-wait', '축하합니다! 한 해 동안 고생 많으셨습니다.');
+      body.appendChild(cheer);
+
+      var btns = el('div', 'mvp-btns'), openCoat = null;
+      function revealed() {
+        if (opened) return; opened = true;
+        inner.removeAttribute('aria-hidden');
+        kicker.textContent = co ? a.name.replace('올해의 ', '올해의 공동 ') : a.name;
+        cheer.classList.remove('mvp-wait');
+        card.classList.add('mvp-open');
+        if (!calm) party(wrap, medal);
+        btns.textContent = '';
+        winners.slice(0, co ? 2 : 1).forEach(function (w) {
+          btns.appendChild(button('mvp-btn-line', co ? w.name + ' 카드' : '선수 카드 보기', function () {
+            close();
+            try { window.WhistleCard.open(w.name, document.body, whistleApp, MVP_HIDDEN_SEASONS); } catch (e) {}
+          }));
+        });
+        var next = lastStep ? button('mvp-btn-fill', '확인', close) : button('mvp-btn-fill', '다음 · ' + list[i + 1].title + ' ▸', function () { step(i + 1); });
+        btns.appendChild(next);
+        try { next.focus({ preventScroll: true }); } catch (e) {}
+      }
+      // 긁기 전: 바로 공개(긁기 어려운 사람·키보드용) / 닫기
+      btns.appendChild(button('mvp-btn-line', '닫기', close));
+      btns.appendChild(button('mvp-btn-fill', '바로 공개', function () { if (openCoat) openCoat(); else revealed(); }));
+      body.appendChild(btns);
+      card.appendChild(body);
+      wrap.appendChild(card);
+      try { openCoat = coat(secret, a.coat, revealed); } catch (e) { revealed(); }   // 칠을 못 그리면 그냥 공개
+    }
+
     // 바깥을 눌러 닫기는 공개한 뒤에만(긁다가 손이 밖으로 나가 닫히지 않게)
     wrap.addEventListener('click', function (e) { if (e.target === wrap && opened) close(); });
     document.addEventListener('keydown', onKey);
     document.body.appendChild(wrap);
-    try { openCoat = coat(secret, revealed); } catch (e) { revealed(); }   // 칠을 못 그리면 그냥 공개
+    step(0);
   }
 
   function start() {
@@ -187,13 +217,16 @@
     get('mvp_hidden_seasons?select=season').then(function (rows) {
       var hidden = rows.some(function (r) { return Number(r.season) === SEASON; });
       if (hidden && !force) return null;
-      return get('season_player_stats?season=eq.' + SEASON + '&select=name,appearances,goals,mvp&mvp=gt.0&order=mvp.desc,appearances.desc');
-    }).then(function (rows) {
-      if (!rows || !rows.length) return;
-      var top = Number(rows[0].mvp);
-      var winners = rows.filter(function (r) { return Number(r.mvp) === top; });
+      return Promise.all([
+        get('season_player_stats?season=eq.' + SEASON + '&select=name,appearances,goals,mvp'),
+        get('matches?season=eq.' + SEASON + '&select=id').catch(function () { return []; })   // 경기 수(참여왕 설명용) — 못 읽어도 진행
+      ]);
+    }).then(function (res) {
+      if (!res) return;
+      var list = awards(res[0] || [], (res[1] || []).length);
+      if (!list.length || list[0].title !== 'MVP') return;   // MVP 기록이 하나도 없으면 띄우지 않음
       // 안내 글자를 그리기 전에 글꼴이 준비되기를 잠깐 기다림(못 기다려도 그대로 진행)
-      var go = function () { show(winners); };
+      var go = function () { show(list); };
       if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 800); })]).then(go, go); else go();
     }).catch(function () {});   // 표를 못 읽으면 띄우지 않음(가림 여부를 모르는 채로 공개하지 않게)
   }
