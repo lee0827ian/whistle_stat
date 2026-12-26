@@ -1,6 +1,6 @@
-// 시즌 시상 팝업(복권처럼 긁어서 확인): MVP → 득점왕 → 참여왕 순서로 한 장씩. 관리자 설정 탭에서 그 시즌 MVP를 '공개'로 바꾸면 그때부터 뜨고, 가림 상태면 아무것도 안 한다.
+// 시즌 시상 팝업(복권처럼 긁어서 확인): 득점왕 → 출장왕 → MVP 순서로 한 장씩. 관리자 설정 탭에서 그 시즌 MVP를 '공개'로 바꾸면 그때부터 뜨고, 가림 상태면 아무것도 안 한다.
 // 처음에는 이름 자리가 금색 칠로 덮여 있고, 손가락(마우스)으로 긁으면 벗겨진다. 절반을 긁으면 전부 열리고 화면 가득 꽃가루가 날린다. '바로 공개' 버튼으로도 열 수 있다.
-// 수상자는 사이트 집계(season_player_stats)에서 각각 MVP 횟수 · 골 · 출전이 가장 많은 선수 — 동률이면 함께 보여 준다.
+// 수상자는 사이트 집계(season_player_stats)에서 각각 골 · 출전 · MVP 횟수가 가장 많은 선수 — 동률이면 함께 보여 준다.
 // 이미 본 사람에게도 들어올 때마다 뜬다(본 것을 기억하지 않음). UNTIL 날짜가 지나면 저절로 안 뜬다.
 // 확인용: 주소 끝에 #mvp 를 붙이면 가림·기간과 상관없이 바로 뜬다(가림 상태에서는 운영진만 주소를 알고 확인).
 (function () {
@@ -30,15 +30,15 @@
     }
     var num = function (v) { return Number(v) || 0; };
     var list = [
-      { title: 'MVP', ko: false, medal: null, ask: '올해의 MVP는?', name: '올해의 MVP', coat: 'MVP가', winners: top('mvp'),
-        pill: function (w) { return '경기 MVP ' + num(w.mvp) + '회'; },
-        sub: function (w) { return '출전 ' + num(w.appearances) + '경기 · ' + num(w.goals) + '골'; } },
       { title: '득점왕', ko: true, medal: '골', ask: '올해의 득점왕은?', name: '올해의 득점왕', coat: '득점왕이', winners: top('goals'),
         pill: function (w) { return num(w.goals) + '골'; },
         sub: function (w) { var a = num(w.appearances); return '출전 ' + a + '경기' + (a ? ' · 경기당 ' + (num(w.goals) / a).toFixed(1) + '골' : ''); } },
-      { title: '참여왕', ko: true, medal: '출', ask: '올해의 참여왕은?', name: '올해의 참여왕', coat: '참여왕이', winners: top('appearances'),
+      { title: '출장왕', ko: true, medal: '출', ask: '올해의 출장왕은?', name: '올해의 출장왕', coat: '출장왕이', winners: top('appearances'),
         pill: function (w) { return num(w.appearances) + '경기 출전'; },
-        sub: function (w) { return total ? '시즌 ' + total + '경기 중 ' + num(w.appearances) + '경기' : ''; } }
+        sub: function (w) { return total ? '시즌 ' + total + '경기 중 ' + num(w.appearances) + '경기' : ''; } },
+      { title: 'MVP', ko: false, medal: null, ask: '올해의 MVP는?', name: '올해의 MVP', coat: 'MVP가', winners: top('mvp'),
+        pill: function (w) { return '경기 MVP ' + num(w.mvp) + '회'; },
+        sub: function (w) { return '출전 ' + num(w.appearances) + '경기 · ' + num(w.goals) + '골'; } }
     ];
     return list.filter(function (a) { return a.winners.length; });
   }
@@ -219,12 +219,12 @@
       if (hidden && !force) return null;
       return Promise.all([
         get('season_player_stats?season=eq.' + SEASON + '&select=name,appearances,goals,mvp'),
-        get('matches?season=eq.' + SEASON + '&select=id').catch(function () { return []; })   // 경기 수(참여왕 설명용) — 못 읽어도 진행
+        get('matches?season=eq.' + SEASON + '&select=id').catch(function () { return []; })   // 경기 수(출장왕 설명용) — 못 읽어도 진행
       ]);
     }).then(function (res) {
       if (!res) return;
       var list = awards(res[0] || [], (res[1] || []).length);
-      if (!list.length || list[0].title !== 'MVP') return;   // MVP 기록이 하나도 없으면 띄우지 않음
+      if (!list.some(function (a) { return a.title === 'MVP'; })) return;   // MVP 기록이 하나도 없으면 띄우지 않음
       // 안내 글자를 그리기 전에 글꼴이 준비되기를 잠깐 기다림(못 기다려도 그대로 진행)
       var go = function () { show(list); };
       if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 800); })]).then(go, go); else go();
