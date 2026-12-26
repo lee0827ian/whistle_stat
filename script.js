@@ -141,7 +141,8 @@ const MATCH_FLAGS = {
 class WhistleApp {
   props = { koreanTabs: false, recentCount: 3 };
 
-  state = { tab: 'home', season: '2026', matchSort: 'desc', playerFilter: 'all', regionalSort: 'winrate', teamSort: 'season', openMatch: null,
+  // 첫 화면 시즌: 경기 기록이 있는 가장 최근 시즌. 지난번에 확인한 값을 먼저 쓰고(화면 깜빡임 방지), 열 때마다 다시 확인한다(componentDidMount)
+  state = { tab: 'home', season: (() => { try { const y = localStorage.getItem('whistle_latest_season'); return /^20\d\d$/.test(y) && Number(y) >= 2026 ? y : '2026'; } catch (e) { return '2026'; } })(), matchSort: 'desc', playerFilter: 'all', regionalSort: 'winrate', teamSort: 'season', openMatch: null,
             me: (() => { try { return Number(localStorage.getItem('whistle_me')) || null; } catch (e) { return null; } })(), pickerOpen: false,
             isMobile: window.innerWidth < 640, mapOpen: false, listOpen: null, voteOpen: false, flash: '' };
 
@@ -356,6 +357,13 @@ class WhistleApp {
 
   componentDidMount() {
     this.loadSchedules();
+    // 새해 첫 경기 기록이 들어오면 그때부터 첫 화면이 새 시즌으로 넘어간다. 이미 시즌을 직접 고른 뒤라면 바꾸지 않는다
+    this.supa('matches?select=season&order=season.desc&limit=1').then(rows => {
+      const y = rows[0] && String(rows[0].season);
+      if (!y) return;
+      try { localStorage.setItem('whistle_latest_season', y); } catch (e) {}
+      if (!this._seasonPicked && y !== this.state.season) this.setState({ season: y });
+    }).catch(() => {});
     this.supa('mvp_hidden_seasons?select=season').then(rows => {
       MVP_HIDDEN_SEASONS = rows.map(r => Number(r.season));
       this.setState({ tick: Date.now() });
@@ -814,7 +822,8 @@ class WhistleApp {
         }
       },
       season: st.season,
-      onSeason: e => this.setState({ season: e.target.value, tab: st.tab === 'records' ? 'home' : st.tab, openMatch: null }),
+      lastSeason: (A.perSeason || []).reduce((m, s) => s.season > m ? s.season : m, '2026'),
+      onSeason: e => { this._seasonPicked = true; this.setState({ season: e.target.value, tab: st.tab === 'records' ? 'home' : st.tab, openMatch: null }); },
       allBtnLabel: allOn ? '시즌 보기' : '역대 기록',
       allBtnBg: allOn ? '#F2C94C' : 'transparent', allBtnColor: allOn ? '#17533A' : '#C6E0CF', allBtnBd: allOn ? '#F2C94C' : '#4F8F68',
       onAllTime: () => { this.setState({ tab: allOn ? 'home' : 'records' }); window.scrollTo({ top: 0 }); },
