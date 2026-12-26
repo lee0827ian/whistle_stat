@@ -1,13 +1,12 @@
 // 시즌 MVP 발표 팝업(복권처럼 긁어서 확인). 관리자 설정 탭에서 그 시즌 MVP를 '공개'로 바꾸면 그때부터 뜨고, 가림 상태면 아무것도 안 한다.
 // 처음에는 이름 자리가 금색 칠로 덮여 있고, 손가락(마우스)으로 긁으면 벗겨진다. 절반을 긁으면 전부 열리고 화면 가득 꽃가루가 날린다. '바로 공개' 버튼으로도 열 수 있다.
 // 수상자는 사이트 집계(season_player_stats)에서 MVP 횟수가 가장 많은 선수 — 동률이면 함께 보여 준다.
-// 한 사람에게 한 번만 뜬다(이 브라우저에 기억). 수상자나 횟수가 바뀌면 다시 한 번 뜬다. UNTIL 날짜가 지나면 저절로 안 뜬다.
-// 확인용: 주소 끝에 #mvp 를 붙이면 가림·기억과 상관없이 바로 뜬다(가림 상태에서는 운영진만 주소를 알고 확인).
+// 이미 본 사람에게도 들어올 때마다 뜬다(본 것을 기억하지 않음). UNTIL 날짜가 지나면 저절로 안 뜬다.
+// 확인용: 주소 끝에 #mvp 를 붙이면 가림·기간과 상관없이 바로 뜬다(가림 상태에서는 운영진만 주소를 알고 확인).
 (function () {
   var SEASON = 2026;
   var UNTIL = '2027-01-31';   // 이 날짜까지만 띄움
   var OPEN_AT = 0.5;          // 칠이 절반 벗겨지면 전부 공개
-  var SEEN_KEY = 'whistle.mvpSeen';
   var SB_URL = 'https://sgzanwxgdcyojcoskseo.supabase.co';
   var SB_KEY = 'sb_publishable_tHW4O3rv3B0hk1p-v4s7gg_MLc2BeN4';   // script.js와 같은 공개 키(읽기 전용)
 
@@ -114,7 +113,7 @@
     }
   }
 
-  function show(winners, mark) {
+  function show(winners) {
     if (document.querySelector('.mvp-pop')) return;
     var w0 = winners[0], co = winners.length > 1;
     var wrap = el('div', 'mvp-pop'); wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', SEASON + ' 시즌 MVP 발표');
@@ -143,7 +142,6 @@
 
     var btns = el('div', 'mvp-btns');
     function close() {
-      try { localStorage.setItem(SEEN_KEY, mark); } catch (e) {}
       document.removeEventListener('keydown', onKey);
       wrap.remove();
     }
@@ -194,11 +192,8 @@
       if (!rows || !rows.length) return;
       var top = Number(rows[0].mvp);
       var winners = rows.filter(function (r) { return Number(r.mvp) === top; });
-      var mark = SEASON + ':' + winners.map(function (w) { return w.name; }).sort().join(',') + ':' + top;
-      var seen = null; try { seen = localStorage.getItem(SEEN_KEY); } catch (e) {}
-      if (!force && seen === mark) return;
       // 안내 글자를 그리기 전에 글꼴이 준비되기를 잠깐 기다림(못 기다려도 그대로 진행)
-      var go = function () { show(winners, mark); };
+      var go = function () { show(winners); };
       if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 800); })]).then(go, go); else go();
     }).catch(function () {});   // 표를 못 읽으면 띄우지 않음(가림 여부를 모르는 채로 공개하지 않게)
   }
