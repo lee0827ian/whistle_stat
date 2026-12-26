@@ -1,6 +1,7 @@
 // 시즌 시상 팝업(복권처럼 긁어서 확인): 득점왕 → 출장왕 → MVP 순서로 한 장씩. 관리자 설정 탭에서 그 시즌 MVP를 '공개'로 바꾸면 그때부터 뜨고, 가림 상태면 아무것도 안 한다.
 // 처음에는 이름 자리가 금색 칠로 덮여 있고, 손가락(마우스)으로 긁으면 벗겨진다. 절반을 긁으면 전부 열리고 화면 가득 꽃가루가 날린다. '바로 공개' 버튼으로도 열 수 있다.
 // 수상자는 사이트 집계(season_player_stats)에서 각각 골 · 출전 · MVP 횟수가 가장 많은 선수 — 동률이면 함께 보여 준다.
+// 수상자 아래에는 2등 · 3등을 작게 적는다(칠 안쪽이라 긁어야 보임). 등수는 '나보다 많은 사람 수 + 1' — 공동 2등이 둘이면 3등은 없다.
 // 이미 본 사람에게도 들어올 때마다 뜬다(본 것을 기억하지 않음). UNTIL 날짜가 지나면 저절로 안 뜬다.
 // 확인용: 주소 끝에 #mvp 를 붙이면 가림·기간과 상관없이 바로 뜬다(가림 상태에서는 운영진만 주소를 알고 확인).
 (function () {
@@ -29,14 +30,28 @@
       return best > 0 ? rows.filter(function (r) { return Number(r[key]) === best; }) : [];
     }
     var num = function (v) { return Number(v) || 0; };
+    // 2등 · 3등: [{ rank, value, names }] — 기록이 0이면 넣지 않음
+    function runners(key) {
+      var out = [];
+      rows.forEach(function (r) {
+        var v = num(r[key]); if (!v) return;
+        var rank = 1 + rows.filter(function (o) { return num(o[key]) > v; }).length;
+        if (rank !== 2 && rank !== 3) return;
+        var g = out.filter(function (x) { return x.rank === rank; })[0];
+        if (!g) out.push(g = { rank: rank, value: v, names: [] });
+        g.names.push(r.name);
+      });
+      out.forEach(function (g) { g.names.sort(function (a, b) { return a.localeCompare(b, 'ko'); }); });
+      return out.sort(function (a, b) { return a.rank - b.rank; });
+    }
     var list = [
-      { title: '득점왕', ko: true, medal: '골', ask: '올해의 득점왕은?', name: '올해의 득점왕', coat: '득점왕이', winners: top('goals'),
+      { title: '득점왕', ko: true, medal: '골', ask: '올해의 득점왕은?', name: '올해의 득점왕', coat: '득점왕이', winners: top('goals'), runners: runners('goals'), unit: '골',
         pill: function (w) { return num(w.goals) + '골'; },
         sub: function (w) { var a = num(w.appearances); return '출전 ' + a + '경기' + (a ? ' · 경기당 ' + (num(w.goals) / a).toFixed(1) + '골' : ''); } },
-      { title: '출장왕', ko: true, medal: '출', ask: '올해의 출장왕은?', name: '올해의 출장왕', coat: '출장왕이', winners: top('appearances'),
+      { title: '출장왕', ko: true, medal: '출', ask: '올해의 출장왕은?', name: '올해의 출장왕', coat: '출장왕이', winners: top('appearances'), runners: runners('appearances'), unit: '경기',
         pill: function (w) { return num(w.appearances) + '경기 출전'; },
         sub: function (w) { return total ? '시즌 ' + total + '경기 중 ' + num(w.appearances) + '경기' : ''; } },
-      { title: 'MVP', ko: false, medal: null, ask: '올해의 MVP는?', name: '올해의 MVP', coat: 'MVP가', winners: top('mvp'),
+      { title: 'MVP', ko: false, medal: null, ask: '올해의 MVP는?', name: '올해의 MVP', coat: 'MVP가', winners: top('mvp'), runners: runners('mvp'), unit: '회',
         pill: function (w) { return '경기 MVP ' + num(w.mvp) + '회'; },
         sub: function (w) { return '출전 ' + num(w.appearances) + '경기 · ' + num(w.goals) + '골'; } }
     ];
@@ -171,6 +186,18 @@
       inner.appendChild(el('div', 'mvp-count', a.pill(w0) + (co ? ' (동률)' : '')));
       var sub = co ? '' : a.sub(w0);
       if (sub) inner.appendChild(el('div', 'mvp-sub', sub));
+      if (a.runners.length) {
+        var ru = el('div', 'mvp-runners');
+        a.runners.forEach(function (g) {
+          var row = el('div', 'mvp-runner');
+          row.appendChild(el('b', '', g.rank + '등'));
+          var names = g.names.length > 3 ? g.names.slice(0, 3).join(' · ') + ' 외 ' + (g.names.length - 3) + '명' : g.names.join(' · ');
+          row.appendChild(el('span', '', names));
+          row.appendChild(el('em', '', g.value + a.unit));
+          ru.appendChild(row);
+        });
+        inner.appendChild(ru);
+      }
       secret.appendChild(inner);
       body.appendChild(secret);
       var cheer = el('div', 'mvp-cheer mvp-wait', '축하합니다! 한 해 동안 고생 많으셨습니다.');
