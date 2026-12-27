@@ -157,49 +157,35 @@ html.xmas .xmas-tree .bulb.b3 { animation-delay: 1.2s; }
 @media (prefers-reduced-motion: reduce) { html.xmas .xmas-tree .star, html.xmas .xmas-tree .bulb { animation: none; } .xmas-snow, .xmas-corner-snow { display: none !important; } }
 
 /* ── 시즌 MVP 발표 팝업 (mvp_popup.js) ── */
-.mvp-pop { position: fixed; inset: 0; z-index: 400; background: rgba(12,48,30,.62); display: flex; align-items: center; justify-content: center; padding: 20px; animation: mvp-fade .25s ease-out; }
-.mvp-card { position: relative; z-index: 1; width: 100%; max-width: 340px; background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 48px rgba(12,48,30,.38); animation: mvp-rise .4s cubic-bezier(.2,.9,.3,1.2); }
-.mvp-head { position: relative; background: #17533A; padding: 22px 20px 44px; text-align: center; border-bottom: 4px solid #F2C94C; }
-.mvp-season { position: relative; font-family: 'Oswald','Pretendard'; font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #F2C94C; }
-.mvp-title { position: relative; font-family: 'Oswald','Pretendard'; font-size: 54px; font-weight: 700; letter-spacing: 6px; line-height: 1.05; color: #FFFFFF; margin-top: 2px; }
-.mvp-title-ko { font-family: 'Pretendard','Apple SD Gothic Neo',sans-serif; font-size: 44px; font-weight: 800; letter-spacing: 3px; line-height: 1.3; }
-.mvp-dots { position: relative; display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
-.mvp-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.32); }
-.mvp-dots i.on { width: 18px; border-radius: 3px; background: #F2C94C; }
-.mvp-medal { position: absolute; left: 50%; bottom: -4px; transform: translate(-50%, 50%); width: 60px; height: 60px; border-radius: 50%; background: #F2C94C; border: 4px solid #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(12,48,30,.25); font-size: 24px; font-weight: 800; color: #17533A; }
-.mvp-party { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
-.mvp-party i { position: absolute; display: block; will-change: transform; }
-.mvp-fall { top: -24px; opacity: .95; animation: mvp-fall linear infinite; }
-.mvp-burst { opacity: 0; }
-.mvp-body { padding: 44px 22px 20px; text-align: center; }
-.mvp-kicker { font-size: 13px; font-weight: 700; color: #6B675C; }
-.mvp-secret { position: relative; margin-top: 8px; border-radius: 14px; overflow: hidden; background: #FBFAF6; border: 1px dashed #E2D9B8; }
-.mvp-secret-in { padding: 14px 10px 16px; }
-.mvp-coat { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: opacity .4s ease-out; }
-.mvp-coat-off { opacity: 0; pointer-events: none; }
-.mvp-wait { visibility: hidden; }
-.mvp-open .mvp-secret { background: #FFFFFF; border-color: transparent; }
-.mvp-open .mvp-name { animation: mvp-pop .5s cubic-bezier(.2,.9,.3,1.4); }
-.mvp-name { font-size: 36px; font-weight: 800; color: #17533A; letter-spacing: -.5px; line-height: 1.2; word-break: keep-all; }
-.mvp-name-co { font-size: 26px; }
-.mvp-count { display: inline-block; margin-top: 10px; background: #FAF3DC; color: #8A6D10; font-size: 14px; font-weight: 800; padding: 6px 14px; border-radius: 14px; border: 1px solid #F2C94C; }
-.mvp-sub { margin-top: 8px; font-size: 13px; color: #6B675C; }
-.mvp-runners { margin-top: 12px; padding-top: 10px; border-top: 1px solid #EFEBDD; display: flex; flex-direction: column; gap: 4px; }
-.mvp-runner { display: flex; align-items: baseline; justify-content: center; gap: 6px; font-size: 12.5px; color: #6B675C; line-height: 1.4; }
+.mvp-pop { position: fixed; inset: 0; z-index: 400; background: rgba(12,48,30,.62); display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; animation: mvp-fade .25s ease-out; }
+.mvp-card { position: relative; width: 100%; max-width: 360px; margin: auto; background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 48px rgba(12,48,30,.38); animation: mvp-rise .4s cubic-bezier(.2,.9,.3,1.2); }
+.mvp-head { position: relative; background: #17533A; padding: 20px 20px 42px; text-align: center; border-bottom: 4px solid #F2C94C; }
+.mvp-season { font-family: 'Oswald','Pretendard'; font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #F2C94C; }
+.mvp-title { font-family: 'Pretendard','Apple SD Gothic Neo',sans-serif; font-size: 32px; font-weight: 800; letter-spacing: 1px; line-height: 1.3; color: #FFFFFF; margin-top: 2px; }
+.mvp-medal { position: absolute; left: 50%; bottom: -4px; transform: translate(-50%, 50%); width: 60px; height: 60px; border-radius: 50%; background: #F2C94C; border: 4px solid #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(12,48,30,.25); }
+.mvp-body { padding: 42px 20px 18px; }
+.mvp-award { padding: 12px 0; border-bottom: 1px solid #EFEBDD; }
+.mvp-award:first-child { padding-top: 0; }
+.mvp-award-title { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; color: #8A6D10; }
+.mvp-award-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
+.mvp-award-names { min-width: 0; font-size: 26px; font-weight: 800; color: #17533A; letter-spacing: -.5px; line-height: 1.25; word-break: keep-all; }
+.mvp-award-co { font-size: 20px; }
+.mvp-name { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.mvp-count { flex: none; background: #FAF3DC; color: #8A6D10; font-size: 14px; font-weight: 800; padding: 5px 12px; border-radius: 14px; border: 1px solid #F2C94C; white-space: nowrap; }
+.mvp-runners { margin-top: 6px; display: flex; flex-direction: column; gap: 2px; }
+.mvp-runner { display: flex; align-items: baseline; gap: 6px; font-size: 12.5px; color: #6B675C; line-height: 1.4; }
 .mvp-runner b { font-weight: 800; color: #8A6D10; flex: none; }
 .mvp-runner span { font-weight: 700; color: #1A1A1A; word-break: keep-all; }
 .mvp-runner em { font-style: normal; flex: none; }
-.mvp-cheer { margin-top: 14px; font-size: 14px; color: #1A1A1A; line-height: 1.5; word-break: keep-all; }
-.mvp-btns { display: flex; gap: 8px; margin-top: 18px; }
-.mvp-btn { flex: 1 1 0; min-height: 46px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; padding: 0 8px; }
-.mvp-btn-line { background: #FFFFFF; color: #17533A; border: 1.5px solid #17533A; }
+.mvp-cheer { margin-top: 14px; font-size: 13.5px; color: #1A1A1A; line-height: 1.5; text-align: center; word-break: keep-all; }
+.mvp-btns { display: flex; gap: 8px; margin-top: 14px; }
+.mvp-btn { flex: 1 1 0; min-height: 46px; border-radius: 12px; font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; padding: 0 6px; white-space: nowrap; }
+.mvp-btn-line { flex-grow: 1.5; background: #FFFFFF; color: #17533A; border: 1.5px solid #17533A; }
 .mvp-btn-fill { background: #17533A; color: #FFFFFF; border: 1.5px solid #17533A; }
-.mvp-btn:focus-visible { outline: 3px solid #F2C94C; outline-offset: 2px; }
+.mvp-btn:focus-visible, .mvp-name:focus-visible { outline: 3px solid #F2C94C; outline-offset: 2px; }
 @keyframes mvp-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mvp-rise { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
-@keyframes mvp-fall { from { transform: translate3d(0,0,0) rotate(0deg); } to { transform: translate3d(var(--dx,0), calc(100vh + 60px), 0) rotate(var(--rot,720deg)); } }
-@keyframes mvp-pop { from { transform: scale(.8); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .mvp-pop, .mvp-card, .mvp-open .mvp-name { animation: none; } .mvp-coat { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mvp-pop, .mvp-card { animation: none; } }
 
 /* ── Chronicle 탭(팀 소개 · 가입 문의 · 역대 주장) ── */
 .chr { display: flex; flex-direction: column; gap: 14px; color: #141F18; word-break: keep-all; overflow-wrap: break-word; }
