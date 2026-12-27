@@ -137,6 +137,18 @@ const MATCH_FLAGS = {
   '2026-03-22': '몰수승 — 실제 경기 5:6, 상대팀 중도 이탈',
 };
 
+// Chronicle 탭 역대 주장. 1~7대는 확정 기록(고정값), 현 주장은 since 시즌부터의 경기 기록을 합산해 자동으로 계산한다.
+const CAPTAINS = [
+  { no: 1, name: '윤호진', term: '2000.7 ~ 2001.7', w: 21, d: 3, l: 11 },
+  { no: 2, name: '김기호', term: '2001.7 ~ 2001.12', w: 7, d: 3, l: 7 },
+  { no: 3, name: '윤정광', term: '2002.1 ~ 2002.12', w: 17, d: 1, l: 19 },
+  { no: 4, name: '강명국', term: '2003.1 ~ 2004.4', w: 37, d: 2, l: 19 },
+  { no: 5, name: '김영주', term: '2004.5 ~ 2007.4', w: 58, d: 16, l: 53 },
+  { no: 6, name: '김경배', term: '2007.5 ~ 2014.7', w: 297, d: 52, l: 80 },
+  { no: 7, name: '반기훈', term: '2014.7 ~ 2024.1', w: 299, d: 33, l: 98 },
+  { no: 8, name: '박지성', term: '2024.1 ~ 현재', since: 2024 },
+];
+
 // ── 앱 로직 (디자인 원본 그대로) ──
 class WhistleApp {
   props = { koreanTabs: false, recentCount: 3 };
@@ -790,7 +802,17 @@ class WhistleApp {
     const topOf = k => [...A.players].sort((a, b) => b[k] - a[k])[0];
     const hg = topOf('goals'), hap = topOf('ap'), hm = topOf('mvp');
 
-    const tabDefs = [['Home', '홈', 'home'], ['Seasons', '시즌', 'seasons'], ['Matches', '경기', 'matches'], ['Players', '선수', 'players'], ['Records', '기록', 'records']];
+    const captains = CAPTAINS.map(c => {
+      const r = c.since
+        ? (A.perSeason || []).filter(s => Number(s.season) >= c.since).reduce((t, s) => ({ w: t.w + s.wins, d: t.d + s.draws, l: t.l + s.losses }), { w: 0, d: 0, l: 0 })
+        : c;
+      const n = r.w + r.d + r.l, pct = v => n ? (v / n * 100).toFixed(2) : 0;
+      return { no: c.no, name: c.name, term: c.term, now: !!c.since, wP: pct(r.w), dP: pct(r.d), lP: pct(r.l),
+               line: n ? `${n}전 ${r.w}승 ${r.d}무 ${r.l}패` : (A.error ? '기록을 불러올 수 없습니다' : '기록을 불러오는 중...'),
+               rate: n ? '승률 ' + Math.round(r.w / n * 100) + '%' : '' };
+    });
+
+    const tabDefs = [['Home', '홈', 'home'], ['Chronicle', '연혁', 'chronicle'], ['Seasons', '시즌', 'seasons'], ['Matches', '경기', 'matches'], ['Players', '선수', 'players'], ['Records', '기록', 'records']];
     const mkTabs = pos => tabDefs.map(([en, kr, key]) => {
       const on = st.tab === key;
       const label = koreanTabs ? kr : en;
@@ -828,7 +850,7 @@ class WhistleApp {
       allBtnBg: allOn ? '#F2C94C' : 'transparent', allBtnColor: allOn ? '#17533A' : '#C6E0CF', allBtnBd: allOn ? '#F2C94C' : '#4F8F68',
       onAllTime: () => { this.setState({ tab: allOn ? 'home' : 'records' }); window.scrollTo({ top: 0 }); },
       tabsTop: mkTabs('top'), tabsBottom: mkTabs('bottom'),
-      vHome: st.tab === 'home', vSeasons: st.tab === 'seasons', vMatches: st.tab === 'matches', vPlayers: st.tab === 'players', vRecords: st.tab === 'records',
+      vHome: st.tab === 'home', vChronicle: st.tab === 'chronicle', captains, vSeasons: st.tab === 'seasons', vMatches: st.tab === 'matches', vPlayers: st.tab === 'players', vRecords: st.tab === 'records',
       stTotal: d.matches.length, stRate: (wins / (d.matches.length || 1) * 100).toFixed(1), stRecord: `${wins}승 ${draws}무 ${losses}패`,
       stGoals: gf, stGpm: (gf / (d.matches.length || 1)).toFixed(1),
       mvpName: mvpHidden ? '수상자' : mvpP ? mvpP.name : '-',
