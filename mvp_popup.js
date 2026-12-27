@@ -5,7 +5,7 @@
 // 확인용: 주소 끝에 #mvp 를 붙이면 가림 · 기간 · 7일 숨김과 상관없이 바로 뜬다(가림 상태에서는 운영진만 주소를 알고 확인).
 (function () {
   var SEASON = 2026;
-  var UNTIL = '2027-01-31';   // 이 날짜까지만 띄움
+  var UNTIL = '2026-12-31';   // 이 날짜까지만 띄움 — 2027-01-01부터는 안 뜸
   var HIDE_DAYS = 7;          // '다시 보지 않기'를 누르면 숨기는 기간
   var HIDE_KEY = 'whistle_awards_hide_until_' + SEASON;
   var SB_URL = 'https://sgzanwxgdcyojcoskseo.supabase.co';
